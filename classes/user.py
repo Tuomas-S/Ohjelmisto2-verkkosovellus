@@ -1,10 +1,9 @@
-import time
+import os
 import random
 import json
 from pathlib import Path
 from classes.items import *
 from classes.locations import *
-from misc.text_format import *
 from collections import deque
 
 class User:
@@ -76,7 +75,6 @@ class User:
     # Uuden pelin aloittaminen
     def new_game(self):
         if os.path.exists("peliprojekti/progress/save_data.json"):
-            clear_shell()
             choice = input("╭──────────────────────────────────────────────╮ \n"
                            "│ Haluatko varmasti aloittaa uuden pelin?      │ \n"
                            "│ Sinulla on keskeneräinen tallennus.          │ \n"
@@ -90,27 +88,25 @@ class User:
                 self.main_menu()
                 return
             
-        clear_shell()
         print("╭────────────────────────────────╮ \n"
               "│ Luodaan uusi profiili.         │ \n"
               "╰────────────────────────────────╯ \n")
-        player.name = input("  Nimi: ")
-        player.age = input("  Ikä:  ")
+        self.name = input("  Nimi: ")
+        self.age = input("  Ikä:  ")
         while True:
             try:
-                int(player.age)
+                int(self.age)
             except ValueError:
-                player.age = input("  Anna ikä numerona: ")
+                self.age = input("  Anna ikä numerona: ")
             else:
                 break
-        player.age = int(player.age)
+        self.age = int(self.age)
 
-        if player.age < 12:
-            input(f"{fancyLine}  Olet alaikäinen, suljetaan sovellus...")
+        if self.age < 12:
+            input("Olet alaikäinen, suljetaan sovellus...")
             exit()
         else:
-            input(f"{fancyLine}  Tervetuloa {player.name}! \n  [enter] = aloita peli")
-            clear_shell()
+            input(f"Tervetuloa {self.name}! \n  [enter] = aloita peli")
 
 
     # Pelaajan liikkuminen
@@ -130,7 +126,6 @@ class User:
         return None
 
     def move(self):
-        clear_shell()
         choice = input("  ╭───────────────═══════════════════───────═════╗\n"
                        "  │                                         ^    ║\n"
                        "  │           皿  ⌂ ⌂                       N    ║\n"
@@ -152,30 +147,31 @@ class User:
 
         target = next((location for location in allLocations if location.name.lower() == choice.lower()), None)
         if not target:
-            input(f"{fancyLine}  Sijaintia ei löytynyt.")
+            input("Sijaintia ei löytynyt.")
             self.move()
 
         path = self.find_path(target)
         for step in path:
             print(f"  Siirrytään: {step.name}...")
-            time.sleep(random.randrange(1, 3))
             if step.isLocked:
-                input(fancyLine + divide(step.lockedText))
+                input(step.lockedText)
                 break
             self.location = step
 
     # Sijainnin tutkiminen
     def search(self):
-        input(fancyLine + divide(self.location.searchText))
+        messages = [self.location.searchText]
+        input(self.location.searchText)
         if self.location.hasItem == []:
-            input("\n  Et löytänyt alueelta mitään mukaan otettavaa.")
-            clear_shell()
+            messages.append("Et löytänyt alueelta mitään mukaan otettavaa.")
 
         else:
             for item in self.location.hasItem:
-                input(f"\n{divide(item.foundText)}")
+                messages.append(item.foundText)
                 self.inventory.append(item)
             self.location.hasItem = []
+
+        return messages
 
 
     # Esineen käyttäminen
@@ -184,25 +180,23 @@ class User:
             if choice.lower() == item.name.lower():
                 if item in self.location.acceptsItem:
                     if self.location in item.usedIn:
-                        input(f"{fancyLine}  Olet jo käyttänyt esineen tässä paikassa.")
+                        input("Olet jo käyttänyt esineen tässä paikassa.")
                         break
                     print("  Käytetään esine...")
-                    time.sleep(random.randrange(1, 3))
-                    input(fancyLine + divide(item.usedText))
+                    input(item.usedText)
                     item.usedIn.append(self.location)
                     if item.isSingleUse:
                         self.inventory.remove(item)
                     break
                 else:
-                    input(fancyLine + divide(item.itemNotUsed))
+                    input(item.itemNotUsed)
                     break
         else:
-            input(f"{fancyLine}  Esinettä ei löytynyt inventaariostasi.")
+            input("Esinettä ei löytynyt inventaariostasi.")
             self.inv_show()
         
     # Inventaario ja esineen valinta
     def inv_show(self):
-        clear_shell()
         if self.inventory == []:
             input("╭───────────────────────────────────────╮ \n"
                   "│ Inventaariosi on tyhjä.               │ \n"
@@ -225,7 +219,6 @@ class User:
 
     # Päävalikko
     def main_menu(self):
-        clear_shell()
         hasSave = (Path(__file__).parents[1]/"progress"/"save_data.json").exists()
         if hasSave:
             choice = input("╭────────────────────────────────────────────────────╮ \n"
@@ -255,15 +248,13 @@ class User:
         elif hasSave and choice == "2":
             self.load_game(Path(__file__).parents[1]/"progress"/"save_data.json")
         elif (hasSave and choice == "3") or (not hasSave and choice == "2"):
-            clear_shell()
             with open(Path(__file__).parents[1]/"misc"/"instructions.txt", "r", encoding = "utf-8") as file:
                 data = file.readlines()
             for line in data:
                 print(line.rstrip("\n"))
-            input(f"{fancyLine} [enter] = takaisin")
+            input("[enter] = takaisin")
             self.main_menu()
         elif (hasSave and choice == "4") or (not hasSave and choice == "3"):
-            clear_shell()
             choice = input("╭────────────────────────────────────╮ \n"
                            "│ Haluatko sulkea sovelluksen?       │ \n"
                            "╰────────────────────────────────────╯ \n\n"
@@ -274,13 +265,12 @@ class User:
                 exit()
             self.main_menu()
         else:
-            input(f"{fancyLine}  Kyseistä toimintoa ei löydy. Valitse toiminto \n  kirjoittamalla sitä vastaava numero.")
+            input("Kyseistä toimintoa ei löydy. Valitse toiminto \n  kirjoittamalla sitä vastaava numero.")
             self.main_menu()
 
 
     # Pelin sisäinen valikko
     def game_menu(self, mission):
-        clear_shell()
         self.save_game()
         choice = input("╭─────────────────────────────────────────────────────╮ \n"
                       f"│ [⌂] SIJAINTI: {self.location.name:<38}│ \n"
@@ -295,14 +285,11 @@ class User:
             self.move()
         elif choice == "2":
             print("  Tutkitaan aluetta...")
-            time.sleep(random.randrange(1,3))
             self.search()
         elif choice == "3":
             print("  Avataan inventaario...")
-            time.sleep(1)
             self.inv_show()
         elif choice == "4":
-            clear_shell()
             choice = input("╭────────────────────────────────────╮ \n"
                            "│ Haluatko sulkea sovelluksen?       │ \n"
                            "╰────────────────────────────────────╯ \n\n"
@@ -312,14 +299,4 @@ class User:
             if choice.lower() == "ok":
                 exit()
         else:
-            input(f"{fancyLine}  Kyseistä toimintoa ei löydy. Valitse toiminto \n  kirjoittamalla sitä vastaava numero.")
-
-
-# Luodaan pelaaja self, name, age, location, status, inventory
-player = User(
-    name = "",
-    age = 0,
-    location = koti,
-    status = "Pakkaa tavarasi mukaan",
-    inventory = []
-)
+            input("Kyseistä toimintoa ei löydy. Valitse toiminto \n  kirjoittamalla sitä vastaava numero.")
