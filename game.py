@@ -151,55 +151,49 @@ while player.status == "Viimeistele koulu":
     player.status = "Palaa kotiisi nukkumaan"
 
 while player.status == "Palaa kotiisi nukkumaan":
-    confirm = "hereillä ollaan"
-    while confirm.lower() != "zzz":
+    while koti not in yöpuku.usedIn:
         yöpuku.usedIn = []
         player.game_menu(player.status)
         check_environment(player)
-        if koti in yöpuku.usedIn:
-            confirm = input('\n  Kirjoita "Zzz" nukahtaaksesi: ')
-            if confirm.lower() != "zzz":
-                input("Nyt on kuorsaus kyllä niin epävireessä ettet saa millään nukuttua yön yli.")
-    print("  Nukutaan...")
     player.status = "Peli läpäisty"
 
-def score(stars):
-    print("╭──────────────────────────────────────╮ \n"
-            "│ OPERAATIO: Peruskoulu                │ \n"
-            "│ TILA:                                │ \n"
-            "│ PISTEET:                             │ \n"
-            "╰──────────────────────────────────────╯"
-    )
-    print("╭──────────────────────────────────────╮ \n"
-            "│ OPERAATIO: Peruskoulu                │ \n"
-            "│ TILA:      Tehtävä suoritettu!       │ \n"
-            "│ PISTEET:                             │ \n"
-            "╰──────────────────────────────────────╯"
-    )
-    print("╭──────────────────────────────────────╮ \n"
-            "│ OPERAATIO: Peruskoulu                │ \n"
-            "│ TILA:      Tehtävä suoritettu!       │ \n"
-            f"│ PISTEET:   {stars}                     │ \n"
-            "╰──────────────────────────────────────╯"
-    )
+# def score(stars):
+#     print("╭──────────────────────────────────────╮ \n"
+#             "│ OPERAATIO: Peruskoulu                │ \n"
+#             "│ TILA:                                │ \n"
+#             "│ PISTEET:                             │ \n"
+#             "╰──────────────────────────────────────╯"
+#     )
+#     print("╭──────────────────────────────────────╮ \n"
+#             "│ OPERAATIO: Peruskoulu                │ \n"
+#             "│ TILA:      Tehtävä suoritettu!       │ \n"
+#             "│ PISTEET:                             │ \n"
+#             "╰──────────────────────────────────────╯"
+#     )
+#     print("╭──────────────────────────────────────╮ \n"
+#             "│ OPERAATIO: Peruskoulu                │ \n"
+#             "│ TILA:      Tehtävä suoritettu!       │ \n"
+#             f"│ PISTEET:   {stars}                     │ \n"
+#             "╰──────────────────────────────────────╯"
+#     )
     
-if kirjat.usedIn != [] and romua.usedIn == []:
-    score("★ ★ ☆")
-    input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista, mutta kaupungin asukkaat kuitenkin valittavat tilojen ja luokkahuoneiden pienestä määrästä.")
-    print("Resurssisi eivät riittäneet tarpeeksi suuren koulun rakentamiseen sillä rauniolla olleet materiaalit jäivät käyttämättä.")
-elif kirjat.usedIn != [] and romua.usedIn != []:
-    score("★ ★ ★")
-    input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista ja kaupungin asukkaat arvostavat tilojen monipuolisuutta.")
-    print("Kaiken kaikkiaan erinomainen suoritus. Kaupunki maksaa sinulle palkkion hyvästä työstä ja saat tilattua työmiehet tarkistamaan kellarisi hajuongelmat")
-elif kirjat.usedIn == [] and romua.usedIn == []:
-    score("★ ☆ ☆")
-    input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita eivätkä tilat riitä kaikille oppilaille. Voit kuitenkin olla ylpeä aikaansaannistasi.")
-    print("Rauniolta löytyvät materiaalit jäivät nyt käyttämättä, etkä hankkinut minkäänlaisia oppikirjoja. Onneksi oppimateriaalit voi aina hankkia myöhemmin ja budjetin salliessa tilojakin on mahdollista remontoida.")
-elif kirjat.usedIn == [] and romua.usedIn != []:
-    score("★ ★ ☆")
-    input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita, mutta tiloja on onneksi vaikka muille jakaa.")
-    print("Onneksi oppikirjoja voi aina hankkia jälkikäteen. Ei sitä voi aina kaikkea muistaa eikä se maailmakaan tähän kaadu.")
+# if kirjat.usedIn != [] and romua.usedIn == []:
+#     score("★ ★ ☆")
+#     input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista, mutta kaupungin asukkaat kuitenkin valittavat tilojen ja luokkahuoneiden pienestä määrästä.")
+#     print("Resurssisi eivät riittäneet tarpeeksi suuren koulun rakentamiseen sillä rauniolla olleet materiaalit jäivät käyttämättä.")
+# elif kirjat.usedIn != [] and romua.usedIn != []:
+#     score("★ ★ ★")
+#     input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista ja kaupungin asukkaat arvostavat tilojen monipuolisuutta.")
+#     print("Kaiken kaikkiaan erinomainen suoritus. Kaupunki maksaa sinulle palkkion hyvästä työstä ja saat tilattua työmiehet tarkistamaan kellarisi hajuongelmat")
+# elif kirjat.usedIn == [] and romua.usedIn == []:
+#     score("★ ☆ ☆")
+#     input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita eivätkä tilat riitä kaikille oppilaille. Voit kuitenkin olla ylpeä aikaansaannistasi.")
+#     print("Rauniolta löytyvät materiaalit jäivät nyt käyttämättä, etkä hankkinut minkäänlaisia oppikirjoja. Onneksi oppimateriaalit voi aina hankkia myöhemmin ja budjetin salliessa tilojakin on mahdollista remontoida.")
+# elif kirjat.usedIn == [] and romua.usedIn != []:
+#     score("★ ★ ☆")
+#     input(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita, mutta tiloja on onneksi vaikka muille jakaa.")
+#     print("Onneksi oppikirjoja voi aina hankkia jälkikäteen. Ei sitä voi aina kaikkea muistaa eikä se maailmakaan tähän kaadu.")
 
-input("\n  [enter] = takaisin päävalikkoon")
-os.remove(Path(__file__).parent/"progress"/"save_data.json")
-player.load_game(Path(__file__).parent/"progress"/"default_data.json")
+# input("\n  [enter] = takaisin päävalikkoon")
+# os.remove(Path(__file__).parent/"progress"/"save_data.json")
+# player.load_game(Path(__file__).parent/"progress"/"default_data.json")

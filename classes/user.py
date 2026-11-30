@@ -268,3 +268,11 @@ class User:
                 exit()
         else:
             input("Kyseistä toimintoa ei löydy. Valitse toiminto \n  kirjoittamalla sitä vastaava numero.")
+
+player = User(
+    name = "Player",
+    age = 20,
+    location = koti,
+    status = "Pakkaa tavarasi mukaan",
+    inventory = []
+)
