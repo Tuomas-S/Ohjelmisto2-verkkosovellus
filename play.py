@@ -1,3 +1,4 @@
+# Väliaikainen pelin testailuun tarkoitettu tiedosto ennen kuin flask on valmis
 
 import time
 from game import *
@@ -5,7 +6,7 @@ from classes.items import *
 from classes.locations import *
 from classes.user import *
 
-HELP = """
+help = """
   liiku <paikka>     esim. liiku keskusta
   tutki              tutkii nykyisen sijainnin
   käytä <esine>      esim. käytä rakennuslupa
@@ -17,7 +18,6 @@ HELP = """
  
  
 def show(messages):
-    """Siirtymäviestit tulevat ajastettuna, tarinatekstit odottavat enteriä (kuten vanha input())."""
     for text in messages:
         print(f"\n  {text}")
         if text.startswith("Siirrytään:"):
@@ -27,7 +27,6 @@ def show(messages):
  
  
 def act(messages):
-    """Sama kuin Flaskin act(): toiminnon jälkeen tarkistetaan tarina. Palauttaa True kun peli päättyy."""
     messages += after_action(player)
     show(messages)
     if player.status == "Peli läpäisty":
@@ -37,11 +36,11 @@ def act(messages):
  
  
 def main():
-    player.load_game(DEFAULT)                  # uusi peli, tallennus ei vaikuta
-    player.name = input("Nimi: ") or "Testaaja"
+    player.load_game(default)
+    player.name = input("Nimi: ")
     player.age = 20
-    show(INTRO)
-    print(HELP)
+    show(intro)
+    print(help)
  
     finished = False
     while not finished:
@@ -70,9 +69,7 @@ def main():
         elif verb == "lopeta":
             break
         else:
-            print(HELP)
+            print(help)
  
- 
-if __name__ == "__main__":
-    main()
+main()
  
