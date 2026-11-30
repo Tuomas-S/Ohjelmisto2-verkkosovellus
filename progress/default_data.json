@@ -30,9 +30,7 @@
             "usedText": "Pääset vihdoin aloittamaan rakennusprojektisi. Sinulta puuttuu kuitenkin vielä työkalut sekä rakennusmateriaalit.",
             "itemNotUsed": "Et voi rakentaa tähän. Keskustasta ja pellolta pitäisi löytyä rakennusalueita.",
             "isSingleUse": true,
-            "usedIn": [
-                "Keskusta"
-            ]
+            "usedIn": []
         },
         {
             "name": "Sorkkarauta",
@@ -40,9 +38,7 @@
             "usedText": "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle.",
             "itemNotUsed": "Et ole nyt väkivaltaisella tuulella.",
             "isSingleUse": false,
-            "usedIn": [
-                "Kellari"
-            ]
+            "usedIn": []
         },
         {
             "name": "Avain",
@@ -118,7 +114,9 @@
             "searchText": "Kotisi näyttää ihanan tunnelmalliselta. Tahtoisit mennä takaisin nukkumaan, mutta sinulla riittää vielä tekemistä.",
             "isLocked": false,
             "lockedText": "Rahoja etsiessä työnsit vahingossa kellarin oven kiinni ja lukitsit sen. Olet jumissa...",
-            "hasItem": [],
+            "hasItem": [
+                "Rakennuslupa"
+            ],
             "acceptsItem": [
                 "Kirjat"
             ],
@@ -131,7 +129,7 @@
         {
             "name": "Kellari",
             "searchText": "Rähjäinen hämärä kellarisi haisee tunkkaiselta. Toivottavasti ei ole mitään homeongelmia tai muuten voi tulla kalliiksi.",
-            "isLocked": true,
+            "isLocked": false,
             "lockedText": "Huhhuh. Tonne ei kannata enää mennä.",
             "hasItem": [],
             "acceptsItem": [

@@ -19,25 +19,6 @@ class Item:
             "usedIn": [location.name for location in self.usedIn] if self.usedIn else []
         }
 
-
-# kartta = Item(
-#     name = "Kartta",
-#     foundText = "Löysit kartan. Tästä voi olla paljon hyötyä.",
-#     usedText = "  ╭───────────────═══════════════════───────═════╗\n"
-#                "  │                                              ║\n"
-#                "  │           皿  ⌂ ⌂             ₅        ^     ║\n"
-#                "  ║    ╭╌╌ [ Keskusta ] ══╤═ [ Koti ]      N     ║\n"
-#                "  ║    ┆      ⁹ ║ ⌂⌂      │      ┆              ─╢\n"
-#                "  │ [ Kuja ]  ⌂ ╚═╗       ╰─ [ Metsä ] ╌╌╌╮      │\n"
-#                "  │    ┆ ¹        ║          ♣Ψ  │ ⌂      ┆ ₄    │\n"
-#                "  ║    ┆      [ Kauppa ]       ♣ │    [ Raunio ] ║\n"
-#                "  ╠═   ┆           ²             │ Ψ      ┆      ║\n"
-#                "  ║    ╰╌ [ ??? ] † †        [ Pelto ] ╌╌╌╯      ║\n"
-#                "  ║                †      ▲▲      ⁷      ~~~     │\n"
-#                "  ║                                              │\n"
-#                "  ╚═════════─────════════────────────────────────╯\n"
-#     )
-
 kärryt = Item(
     name = "Kärryt",
     foundText = "Löysit kottikärryt. Niillä saat kannettua raskaat tavarat paikasta toiseen.",
