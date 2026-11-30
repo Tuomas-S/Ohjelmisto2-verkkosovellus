@@ -94,7 +94,7 @@
             "name": "Keskusta",
             "searchText": "Rakennustyömaasi kohoaa uljaasti kaupungin ytimessä. Tästä tulee vielä hieno koulu.",
             "isLocked": true,
-            "lockedText": "Ennen kuin ehdit poistua kaupasta, myyjä nappaa sinua olkapäästä kiinni ja syyttää sinua varastamisesta. Senkin lurjus!",
+            "lockedText": "Pakkaa tavarasi mukaan ennen keskustaan suuntaamista.",
             "hasItem": [],
             "acceptsItem": [
                 "Rakennuslupa",
@@ -152,8 +152,8 @@
         {
             "name": "Metsä",
             "searchText": "Tunnet raikkaan ilman keuhkoissasi ja nenääsi tunkeutuu ihana luonnon tuoksu. Ehkä joku päivä voisit tulla tänne telttaretkelle.",
-            "isLocked": false,
-            "lockedText": "Pakkaa tavarasi mukaan ennen metsään suuntaamista. Tutki aluetta kunnes inventaariostasi löytyy sekä kartta että rakennuslupa.",
+            "isLocked": true,
+            "lockedText": "Pakkaa tavarasi mukaan ennen metsään suuntaamista.",
             "hasItem": [],
             "acceptsItem": [
                 "Avain"
@@ -162,7 +162,8 @@
                 "Koti",
                 "Keskusta",
                 "Pelto",
-                "Raunio"
+                "Raunio",
+                "Vaja"
             ]
         },
         {
@@ -222,7 +223,7 @@
             "name": "Vaja",
             "searchText": "Haistat jotain mätääntynyttä. Et muista milloin viimeksi olisit käynyt täällä.",
             "isLocked": true,
-            "lockedText": "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu, mutta avaimen pitäisi löytyä kotoasi.",
+            "lockedText": "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu.",
             "hasItem": [
                 "Kärryt",
                 "Harava"
