@@ -201,7 +201,7 @@ function getDestination(event) {
   showDestinationLocationVisual(destination);
   console.log(destination);
   const allpoint = getRoutePoints(currentlocation, destination);
-  changePointsStyle(allpoint, 100);
+  changePointsStyle(allpoint, 400);
   return destination;
 }
 
