@@ -114,7 +114,7 @@ class User:
         queue = deque([(self.location, [self.location])])
         visited = {self.location}
 
-        while queue:
+        while True:
             current, path = queue.popleft()
             if current == target:
                 return path[1:]
@@ -123,45 +123,22 @@ class User:
                 if neighbor not in visited:
                     visited.add(neighbor)
                     queue.append((neighbor, path + [neighbor]))
-        return None
 
-    def move(self):
-        choice = input("  ╭───────────────═══════════════════───────═════╗\n"
-                       "  │                                         ^    ║\n"
-                       "  │           皿  ⌂ ⌂                       N    ║\n"
-                       "  ║    ╭╌╌ [ Keskusta ] ══╤═ [ Koti ][ Kellari ] ║\n"
-                       "  ║    ┆        ║ ⌂⌂      │      ┆   ♣Ψ         ─╢\n"
-                       "  │ [ Kuja ]  ⌂ ║         ╰─ [ Metsä ] ╌╌╌╮      │\n"
-                       "  │    ┆        ║    [ Vaja ] ╌╯ │ ⌂      ┆      │\n"
-                       "  ║    ┆    [ Kauppa ]         ♣ │    [ Raunio ] ║\n"
-                       "  ╠═   ┆                         │ Ψ      ┆      ║\n"
-                       "  ║    ╰╌ [ Varasto ] † †    [ Pelto ] ╌╌╌╯      ║\n"
-                       "  ║                    †                 ~~~     │\n"
-                       "  ║                        ▲▲                    │\n"
-                       "  ╚═════════─────════════────────────────────────╯\n\n"
-                       "  Liiku kirjoittamalla sijainnin nimi.\n"
-                       "  [enter] = takaisin\n\n"
-                       "  Valitse toiminto: ")
-        if choice == "":
-            return
-
-        target = next((location for location in allLocations if location.name.lower() == choice.lower()), None)
-        if not target:
-            input("Sijaintia ei löytynyt.")
-            self.move()
-
-        path = self.find_path(target)
+    def move(self, location):
+        messages = []
+        path = self.find_path(location)
         for step in path:
-            print(f"  Siirrytään: {step.name}...")
+            messages.append(f"Siirrytään: {step.name}...")
             if step.isLocked:
-                input(step.lockedText)
+                messages.append(step.lockedText)
                 break
             self.location = step
+
+        return messages
 
     # Sijainnin tutkiminen
     def search(self):
         messages = [self.location.searchText]
-        input(self.location.searchText)
         if self.location.hasItem == []:
             messages.append("Et löytänyt alueelta mitään mukaan otettavaa.")
 
@@ -175,46 +152,37 @@ class User:
 
 
     # Esineen käyttäminen
-    def item_use(self, choice):
-        for item in self.inventory:
-            if choice.lower() == item.name.lower():
-                if item in self.location.acceptsItem:
-                    if self.location in item.usedIn:
-                        input("Olet jo käyttänyt esineen tässä paikassa.")
-                        break
-                    print("  Käytetään esine...")
-                    input(item.usedText)
-                    item.usedIn.append(self.location)
-                    if item.isSingleUse:
-                        self.inventory.remove(item)
-                    break
-                else:
-                    input(item.itemNotUsed)
-                    break
-        else:
-            input("Esinettä ei löytynyt inventaariostasi.")
-            self.inv_show()
-        
-    # Inventaario ja esineen valinta
-    def inv_show(self):
-        if self.inventory == []:
-            input("╭───────────────────────────────────────╮ \n"
-                  "│ Inventaariosi on tyhjä.               │ \n"
-                  "│ Täältä näet löytämäsi esineet.        │ \n"
-                  "╰───────────────────────────────────────╯ \n\n"
-                  "  [enter] = takaisin")
+    def item_use(self, item):
+        messages = []
+
+        if item in self.location.acceptsItem:
+            if self.location in item.usedIn:
+                messages.append("Olet jo käyttänyt esineen täällä.")
+                return messages
             
+            item.usedIn.append(self.location)
+            messages.append(f"Käytetään: {item.name}...")
+            messages.append(item.usedText)
+            if item.isSingleUse:
+                self.inventory.remove(item)
+
         else:
-            print("╭─────────────────────────────────────────╮ \n"
-                  "│ Inventaariossasi on:                    │")
+            messages.append(item.itemNotUsed)
+
+        return messages
+
+
+    # Inventaario
+    def inv_show(self):
+        messages = []
+        if self.inventory == []:
+            messages.append("Inventaariosi on tyhjä")
+
+        else:
             for item in self.inventory:
-                print(f"│ » {item.name:<38}│")
-            choice = input("╰─────────────────────────────────────────╯ \n\n"
-                           "  Käytä esine kirjoittamalla sen nimi. \n"
-                           "  [enter] = takaisin \n\n"
-                           "  Valitse toiminto: ")
-            if choice != "":
-                self.item_use(choice)
+                messages.append(item.name)
+
+        return messages
 
 
     # Päävalikko
