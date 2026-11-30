@@ -98,9 +98,7 @@
             "hasItem": [],
             "acceptsItem": [
                 "Rakennuslupa",
-                "Sorkkarauta",
-                "Romua",
-                "Materiaalit"
+                "Sorkkarauta"
             ],
             "connections": [
                 "Koti",
@@ -130,7 +128,7 @@
             "name": "Kellari",
             "searchText": "Rähjäinen hämärä kellarisi haisee tunkkaiselta. Toivottavasti ei ole mitään homeongelmia tai muuten voi tulla kalliiksi.",
             "isLocked": false,
-            "lockedText": "Huhhuh. Tonne ei kannata enää mennä.",
+            "lockedText": "Ei kannata mennä tonne kellariin enää. Kohta käy vielä huonommin.",
             "hasItem": [],
             "acceptsItem": [
                 "Sorkkarauta"

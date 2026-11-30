@@ -1,5 +1,5 @@
 from classes.user import *
-from pathlib import Path
+import random
 
 # Ympäristön muuttaminen
 def check_environment(player):

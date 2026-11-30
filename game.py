@@ -2,10 +2,10 @@ import random
 from pathlib import Path
 from classes.user import *
 
-SAVE = Path(__file__).parent / "progress" / "save_data.json"
-DEFAULT = Path(__file__).parent / "progress" / "default_data.json"
+save = Path(__file__).parent / "progress" / "save_data.json"
+default = Path(__file__).parent / "progress" / "default_data.json"
 
-INTRO = [
+intro = [
     "Olet muuttanut uuteen kaupunkiin ja huomaat, ettei alueella ole mahdollisuutta minkäänlaiseen koulutukseen. Otat tehtäväksesi rakentaa kaupungin asukkaille laadukkaan koulun.",
     "Ennen lähtöä sinun tulee kerätä tavarasi mukaan. Tarvitset kartan sekä rakennusluvan. Et varmastikaan halua joutua vaikeuksiin virkavallan kanssa. Mitä laadukkaampi koulu, sitä paremmat pisteet. Onnea matkaan!",
 ]
@@ -17,6 +17,7 @@ def check_environment(player):
     if keskusta in sorkkarauta.usedIn:
         kuja.isLocked = False
 
+    # Pelaaja käyttää rakennusluvan pelin alussa
     if player.location in rakennuslupa.usedIn:
         if työkalut in player.inventory:
             for item in [materiaalit, romua]:
@@ -27,6 +28,7 @@ def check_environment(player):
                 if item in player.location.acceptsItem:
                     player.location.acceptsItem.remove(item)
 
+    # Pelaaja kerää romut rauniolta
     if romua in player.inventory and raunio not in romua.usedIn:
         romua.usedIn.append(raunio)
         messages.append("Samalla kun lastaat romua kottikärryihisi, joku varastaa sinun työkalusi ja juoksee metsän syvyyksiin. Varas ei voi piileksiä kaukana. Etsi hänet ja ota työkalusi takaisin.")
@@ -36,9 +38,11 @@ def check_environment(player):
 
     return messages
 
+
 def packing_done(player):
     keskusta.isLocked = metsä.isLocked = False
     return [], "Valitse rakennuspaikka"
+    # Siirtyy choose_site osioon
 
 
 def choose_site_done(player):
@@ -47,6 +51,7 @@ def choose_site_done(player):
         keskusta.searchText = "Rakennustyömaasi kohoaa uljaasti kaupungin ytimessä. Tästä tulee vielä hieno koulu."
         kauppa.searchText = "Kaupan hyllyt ovat täynnä rakennusmateriaaleja. Huomaat kuitenkin, että unohdit rahasi kotiin."
         return [], "Hanki työkalut ja materiaalit"
+        # Siirtyy tools_and_materials osioon
 
     if pelto in rakennuslupa.usedIn:
         pelto.acceptsItem.extend([materiaalit, romua])
@@ -55,6 +60,7 @@ def choose_site_done(player):
         sorkkarauta.foundText = "Kellarin seinustalla nojaava sorkkarauta voisi olla tarpeeksi pitkä avaimen saamiseen."
         kellari.hasItem.append(sorkkarauta)
         return ["Ennen kuin pääset rakentamaan pellolle, sinun tulee raivata alue. Kotisi lähellä metsän siimeksessä sijaitsee pieni vaja, jossa on työvälineitä. Muistaisit sen olevan lukossa."], "Hanki vajan avain"
+        # Siirtyy shed_key osioon
 
     return [], player.status
 
@@ -64,6 +70,7 @@ def tools_and_materials_done(player):
     koti.searchText = "Etsit ja etsit rahojasi kaikkialta ilman minkäänlaista tulosta. Muistat, että veit eilen tavaroitasi kellariin. Ehkä rahat löytyisivät sieltä."
     kellari.hasItem.extend([rahaa, työkalut])
     return ["Saapuessasi kauppaan muistat, ettet pakannut rahojasi mukaan. Onneksi kotiin ei ole pitkä matka."], "Käy hakemassa rahaa"
+    # Siirtyy get_money osioon
 
 
 def check_shed_key(player):
@@ -77,6 +84,7 @@ def shed_key_done(player):
     vaja.lockedText = "Vajan ovi on lukittu. Käytä avain päästäksesi sisään."
     pelto.searchText = "Tarvitset haravan sekä kottikärryt raivataksesi pellon. Ne löytyvät vajasta metsän vierestä."
     return ["Tämän avaimen tulisi käydä vajan oveen. Käy hakemassa työvälineet ja ryhdy talkoisiin."], "Raivaa pelto"
+    # Siirtyy clear_field osioon
 
 
 def get_money_done(player):
@@ -90,6 +98,7 @@ def get_money_done(player):
     kellari.hasItem.append(sorkkarauta)
     kellari.acceptsItem.append(sorkkarauta)
     return [], "Palaa maan päälle"
+    # Siirtyy escape_cellar osioon
 
 
 def check_clear_field(player):
@@ -102,19 +111,21 @@ def check_clear_field(player):
 def clear_field_done(player):
     pelto.searchText = "Rakennustyömaasi pistää inhottavasti silmään. Ei ehkä mikään kaunein näky, mutta ajatus on nyt tärkein."
     return ["Onneksi sait suurimman osan alueesta siistittyä. Nyt sinun kannattaa hakea kaupasta työkalut ja rakennusmateriaalit."], "Käy kaupassa"
+    # Siirtyy go_shopping osioon
 
 
-def check_back_up(player):
+def check_escape_cellar(player):
     if kellari in sorkkarauta.usedIn:
         koti.isLocked = False
         sorkkarauta.usedText = "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle."
 
 
-def back_up_done(player):
+def escape_cellar_done(player):
     työkalut.itemNotUsed = "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen."
     kellari.isLocked = True
     kauppa.hasItem.extend([kärryt, materiaalit])
     return [], "Osta rakennustarvikkeet"
+    # Siirtyy buy_supplies osioon
 
 
 def go_shopping_done(player):
@@ -126,6 +137,7 @@ def go_shopping_done(player):
         "Kulkiessasi metsän läpi törmäät puhuvaan oravaan. Hän näkee kottikärryissäsi kasan lehtiä ja tarjoaa rahaa vastineeksi niistä.",
         "Hetken hämmästeltyäsi päätät ottaa tarjouksen vastaan ja saat oravalta huiman kasan rahaa. Mitäköhän laittomuuksia näihinkin seteleihin liittyy...",
     ], "Osta rakennustarvikkeet"
+    # Siirtyy buy_supplies osioon
 
 
 def check_buy_supplies(player):
@@ -139,6 +151,7 @@ def buy_supplies_done(player):
     raunio.searchText = "Metsän laidalla sijaitsee ruhjuinen raunio. Mahtaa olla jokin hylätty tehdas tai muu teollisuusrakennus. Kottikärrysi ovat täynnä rakennusmateriaaleja ja sinun tulee palata takaisin tyhjien kärryjen kanssa, jos haluat kerätä lisää materiaaleja."
     keskusta.isLocked = False
     return ["Voit nyt palata rakennusalueelle. Materiaalien tulisi riittää pienen koulun rakentamiseen. Käytä materiaalit rakennusalueellasi aloittaaksesi rakentamisen."], "Viimeistele koulu"
+    # Siirtyy build_school osioon
 
 
 def build_school_done(player):
@@ -150,13 +163,20 @@ def build_school_done(player):
     koti.acceptsItem.append(yöpuku)
     rakennuslupa.usedIn[0].acceptsItem.append(kirjat)
     return [], "Palaa kotiisi nukkumaan"
+    # Siirtyy sleep osioon
 
 
 def sleep_done(player):
     return [], "Peli läpäisty"
 
 
-STAGES = {
+# player.status: {
+#     "required": Vaatimukset tehtävän läpäisemiselle
+#     "on_action": Funktio jota kutsutaan jokaisen toiminnon jälkeen
+#     "completed": Funktio jota kutsutaan, kun required == true
+#     }
+
+missions = {
     "Pakkaa tavarasi mukaan": {
         "required": lambda player: rakennuslupa in player.inventory,
         "completed": packing_done,
@@ -185,8 +205,8 @@ STAGES = {
     },
     "Palaa maan päälle": {
         "required": lambda player: player.location != kellari,
-        "on_action": check_back_up,
-        "completed": back_up_done,
+        "on_action": check_escape_cellar,
+        "completed": escape_cellar_done,
     },
     "Käy kaupassa": {
         "required": lambda player: player.location == metsä,
@@ -208,24 +228,24 @@ STAGES = {
         "Peli läpäisty": {
         "required": lambda player: False,
         "completed": None,
-    },
+    }
 }
 
+# Tarkistaa onko tehtävä suoritettu
 def advance(player):
     messages = []
     while True:
-        stage = STAGES[player.status]
-        if not stage["required"](player):
+        mission = missions[player.status]
+        if not mission["required"](player):
             return messages
-        newMessages, nextStatus = stage["completed"](player)
-        messages += newMessages
-        if nextStatus == player.status:
-            return messages
-        player.status = nextStatus
+        missionMessages, nextMissionStatus = mission["completed"](player)
+        messages.extend(missionMessages)
+        player.status = nextMissionStatus
 
+# Tämä ajetaan jokaisen toiminnon jälkeen
 def after_action(player):
     messages = check_environment(player)
-    stage = STAGES[player.status]
-    if "on_action" in stage:
-        stage["on_action"](player)
+    mission = missions[player.status]
+    if "on_action" in mission:
+        mission["on_action"](player)
     return messages + advance(player)

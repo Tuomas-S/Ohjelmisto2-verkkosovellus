@@ -1,5 +1,3 @@
-import os
-import random
 import json
 from pathlib import Path
 from classes.items import *
@@ -141,7 +139,6 @@ class User:
         messages = [self.location.searchText]
         if self.location.hasItem == []:
             messages.append("Et löytänyt alueelta mitään mukaan otettavaa.")
-
         else:
             for item in self.location.hasItem:
                 messages.append(item.foundText)
@@ -177,7 +174,6 @@ class User:
         messages = []
         if self.inventory == []:
             messages.append("Inventaariosi on tyhjä")
-
         else:
             for item in self.inventory:
                 messages.append(item.name)
