@@ -1,9 +1,5 @@
 import random
-from pathlib import Path
 from classes.user import *
-
-save = Path(__file__).parent / "progress" / "save_data.json"
-default = Path(__file__).parent / "progress" / "default_data.json"
 
 intro = [
     "Olet muuttanut uuteen kaupunkiin ja huomaat, ettei alueella ole mahdollisuutta minkäänlaiseen koulutukseen. Otat tehtäväksesi rakentaa kaupungin asukkaille laadukkaan koulun.",
