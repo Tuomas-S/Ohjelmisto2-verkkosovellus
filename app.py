@@ -18,6 +18,7 @@ def new_game(name, age):
     return intro
 
 def reply(messages):
+    after_action(player)
     data = {
         "messages": messages or [],
         "location": player.location.name,
@@ -51,7 +52,7 @@ def search():
 
 @app.route("/use/<item_name>", methods=["GET", "POST"])
 def use(item_name):
-    item = next((i for i in player.inventory if i.name == item_name), None)
+    item = next((i for i in player.inventory if i.name.lower() == item_name.lower()), None)
     if item is None:
         return reply(["Esinettä ei löytynyt inventaariostasi."])
     return reply(player.item_use(item))
