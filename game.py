@@ -248,4 +248,5 @@ def after_action(player):
     mission = missions[player.status]
     if "on_action" in mission:
         mission["on_action"](player)
+    player.save_game()
     return messages + advance(player)
