@@ -61,7 +61,7 @@ def use(item_name):
 @app.errorhandler(Exception)
 def error_message(error):
     code = getattr(error, "code", 500)
-    return reply(f"Virhekoodi {code}, tarkista osoite."), code
+    return reply([f"Virhekoodi {code}, tarkista osoite."]), code
 
 
 if __name__ == "__main__":
