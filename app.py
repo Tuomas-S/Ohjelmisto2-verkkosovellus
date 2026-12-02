@@ -17,7 +17,7 @@ def new_game(name, age):
     player.age = age
     return intro
 
-def reply(messages):
+def response(messages):
     messages.extend(after_action(player))
     data = {
         "messages": messages or [],
@@ -36,34 +36,34 @@ def new():
     age = int(data.get("age", 20))
     messages = new_game(name, age)
     player.save_game()
-    return reply(messages)
+    return response(messages)
 
 
 @app.route("/move/<location_name>", methods=["GET", "POST"])
-def move(location_name):
-    target = next(l for l in allLocations if l.name.lower() == location_name.lower())
-    return reply(player.move(target))
+def move(locationName):
+    target = next(location for location in allLocations if location.name.lower() == locationName.lower())
+    return response(player.move(target))
 
 
 @app.route("/search", methods=["GET", "POST"])
 def search():
-    return reply(player.search())
+    return response(player.search())
 
 
 @app.route("/use/<item_name>", methods=["GET", "POST"])
 def use(item_name):
-    item = next((i for i in player.inventory if i.name.lower() == item_name.lower()), None)
+    item = next((item for item in player.inventory if item.name.lower() == item_name.lower()), None)
     if item is None:
-        return reply(["Esinettä ei löytynyt inventaariostasi."])
-    return reply(player.item_use(item))
+        return response(["Esinettä ei löytynyt inventaariostasi."])
+    return response(player.item_use(item))
 
 
 @app.errorhandler(Exception)
 def error_message(error):
     code = getattr(error, "code", 500)
-    return reply([f"Virhekoodi {code}, tarkista osoite."]), code
+    return response([f"Virhekoodi {code}, tarkista osoite."]), code
 
 
 if __name__ == "__main__":
-    app.run(use_reloader=True, host='127.0.0.1', port=5000)
+    app.run(host='127.0.0.1', port=5000)
  
