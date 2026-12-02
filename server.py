@@ -39,7 +39,7 @@ def new():
     return response(messages)
 
 
-@app.route("/move/<location_name>", methods=["GET", "POST"])
+@app.route("/move/<locationName>", methods=["GET", "POST"])
 def move(locationName):
     target = next(location for location in allLocations if location.name.lower() == locationName.lower())
     return response(player.move(target))
@@ -50,9 +50,9 @@ def search():
     return response(player.search())
 
 
-@app.route("/use/<item_name>", methods=["GET", "POST"])
-def use(item_name):
-    item = next((item for item in player.inventory if item.name.lower() == item_name.lower()), None)
+@app.route("/use/<itemName>", methods=["GET", "POST"])
+def use(itemName):
+    item = next((item for item in player.inventory if item.name.lower() == itemName.lower()), None)
     if item is None:
         return response(["Esinettä ei löytynyt inventaariostasi."])
     return response(player.item_use(item))
