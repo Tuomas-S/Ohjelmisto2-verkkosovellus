@@ -18,7 +18,7 @@ def new_game(name, age):
     return intro
 
 def reply(messages):
-    after_action(player)
+    messages.extend(after_action(player))
     data = {
         "messages": messages or [],
         "location": player.location.name,
