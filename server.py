@@ -10,11 +10,9 @@ default = Path(__file__).parent / "progress" / "default_data.json"
 player.load_game(save if save.exists() else default)
 
 
-def new_game(name, age):
+def new_game():
     save.unlink(missing_ok=True)
     player.load_game(default)
-    player.name = name
-    player.age = age
     return intro
 
 def response(messages):
@@ -43,9 +41,11 @@ def new():
     player.save_game()
     return response(messages)
 
+
 @app.route("/status", methods=["GET", "POST"])
 def status():
     return response([])
+
 
 @app.route("/move/<locationName>", methods=["GET", "POST"])
 def move(locationName):
