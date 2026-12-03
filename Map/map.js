@@ -11,21 +11,6 @@ const routes = {
     "koti-keskusta7",
   ],
   "koti->kellari": ["koti-kellari8", "koti-kellari9", "koti-kellari10"],
-  "kellari->vaja": [
-    "kellari-vaja11",
-    "kellari-vaja12",
-    "kellari-vaja13",
-    "kellari-vaja14",
-    "kellari-vaja15",
-    "kellari-vaja16",
-    "kellari-vaja17",
-  ],
-  "vaja->raunio": [
-    "vaja-raunio18",
-    "vaja-raunio19",
-    "vaja-raunio20",
-    "vaja-raunio21",
-  ],
   "raunio->pelto": [
     "raunio-pelto22",
     "raunio-pelto23",
@@ -83,26 +68,14 @@ const routes = {
     "keskusta-kauppa68",
     "keskusta-kauppa69",
   ],
-  "kauppa->pelto": [
-    "kauppa-pelto70",
-    "kauppa-pelto71",
-    "kauppa-pelto72",
-    "kauppa-pelto73",
-    "kauppa-pelto74",
-    "kauppa-pelto75",
-    "kauppa-pelto76",
-    "kauppa-pelto77",
-    "kauppa-pelto78",
-    "kauppa-pelto79",
-    "kauppa-pelto80",
-    "kauppa-pelto81",
-    "kauppa-pelto82",
-    "kauppa-pelto83",
-    "kauppa-pelto84",
-    "kauppa-pelto85",
-    "kauppa-pelto86",
-    "kauppa-pelto87",
-    "kauppa-pelto88",
+  "metsä->vaja": [
+    "metsä-vaja70",
+    "metsä-vaja71",
+    "metsä-vaja72",
+    "metsä-vaja73",
+    "metsä-vaja74",
+    "metsä-vaja75",
+    "metsä-vaja76",
   ],
   "keskusta->kuja": [
     "keskusta-kuja89",
@@ -144,8 +117,47 @@ const routes = {
     "keskusta-metsä121",
   ],
 };
+
+const locationcoordinate = {
+  metsä: { left: "57%", top: "40%" },
+  koti: { left: "60%", top: "15%" },
+  keskusta: { left: "40%", top: "25%" },
+  kellari: { left: "70%", top: "17%" },
+  varasto: { left: "10%", top: "38%" },
+  vaja: { left: "64%", top: "55%" },
+  kauppaa: { left: "32%", top: "52%" },
+  raunio: { left: "79.5%", top: "51%" },
+  pelto: { left: "60%", top: "70%" },
+  kuja: { left: "20%", top: "9%" },
+};
+const charidle = document.querySelector("#char-idle");
+const charrun = document.querySelector("#char-run");
+function SetCharacterCoordinate(locationName) {
+  const coord = locationcoordinate[locationName];
+  charidle.style.left = coord.left;
+  charidle.style.top = coord.top;
+  charrun.style.left = coord.left;
+  charrun.style.top = coord.top;
+}
+function changcharacter(moving = true) {
+  if (moving === true) {
+    charidle.style.display = "none";
+    charrun.style.display = "block";
+  } else {
+    charidle.style.display = "block";
+    charrun.style.display = "none";
+  }
+}
+function SetCharacterCoordinaterun(chosenpoint1) {
+  const position = getComputedStyle(chosenpoint1);
+  charidle.style.left = position.left;
+  charidle.style.top = position.top;
+  charrun.style.left = position.left;
+  charrun.style.top = position.top;
+}
+
 // At first get cuurent location from backend(send request via fetch ):
-function getcurrentlocation() {
+async function getcurrentlocation() {
   // try {
   //     const response=await fetch("");
   //     if (!response.ok){
@@ -160,7 +172,12 @@ function getcurrentlocation() {
   // }
   return "koti";
 }
-let currentlocation = getcurrentlocation();
+let currentlocation = null;
+async function main1() {
+  currentlocation = await getcurrentlocation();
+  SetCharacterCoordinate(currentlocation);
+}
+main1();
 function showCurrentLocationVisual(currentlocation1) {
   const labels = document.querySelectorAll(".loclable");
   for (const loclable of labels) {
@@ -185,15 +202,25 @@ function getRoutePoints(start, end) {
   const key = `${start.trim()}->${end.trim()}`;
   return routes[key];
 }
-function changePointsStyle(array, delay = 100) {
+function changePointsStyle(array, delay = 400, lag = 120) {
+  changcharacter(true);
   let step = 0;
   for (let points of array) {
     setTimeout(() => {
       const chosenpoint = document.getElementById(points);
       chosenpoint.classList.add("active-path");
+      setTimeout(() => {
+        SetCharacterCoordinaterun(chosenpoint);
+      }, lag);
     }, step * delay);
     step++;
   }
+  setTimeout(
+    () => {
+      changcharacter(false);
+    },
+    array.length * delay + lag + 100,
+  );
 }
 let destination = null;
 function getDestination(event) {
@@ -209,4 +236,9 @@ const allbuttons = document.querySelectorAll(".loclable");
 console.log(allbuttons.length);
 for (const buutton of allbuttons) {
   buutton.addEventListener("click", getDestination);
+}
+const exite = document.querySelector(".Exite");
+exite.addEventListener("click", exiteButton);
+function exiteButton(event) {
+  window.location.href = "../Game-menu/Game.menu.html";
 }
