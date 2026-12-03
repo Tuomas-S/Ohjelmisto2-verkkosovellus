@@ -3,7 +3,12 @@ from flask import Flask, jsonify, render_template
 from game import *
 import json
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="Game-menu",
+    static_folder="Game-menu",
+    static_url_path=""
+)
 
 save = Path(__file__).parent / "progress" / "save_data.json"
 default = Path(__file__).parent / "progress" / "default_data.json"
@@ -28,7 +33,7 @@ def response(messages):
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template("index.html")
+    return render_template("Game.menu.html")
 
 
 @app.route("/new", methods=["GET", "POST"])
