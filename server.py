@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from game import *
 import json
 
@@ -28,6 +28,11 @@ def response(messages):
     return jsonify(data)
 
 
+@app.route("/", methods=["GET", "POST"])
+def index():
+    return render_template("index.html")
+
+
 @app.route("/new", methods=["GET", "POST"])
 def new():
     with open("progress/default_data.json", "r", encoding="utf-8") as file:
@@ -38,6 +43,9 @@ def new():
     player.save_game()
     return response(messages)
 
+@app.route("/status", methods=["GET", "POST"])
+def status():
+    return response([])
 
 @app.route("/move/<locationName>", methods=["GET", "POST"])
 def move(locationName):
