@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from classes.items import *
 from classes.locations import *
@@ -70,43 +71,7 @@ class User:
         self.inventory = [itemLookup[itemName] for itemName in userData["inventory"]]
 
 
-    # def new_game(self):
-    #     if os.path.exists("peliprojekti/progress/save_data.json"):
-    #         choice = input("╭──────────────────────────────────────────────╮ \n"
-    #                        "│ Haluatko varmasti aloittaa uuden pelin?      │ \n"
-    #                        "│ Sinulla on keskeneräinen tallennus.          │ \n"
-    #                        "╰──────────────────────────────────────────────╯ \n\n"
-    #                        '  Kirjoita "ok" vahvistaaksesi. \n'
-    #                        "  [enter] = peruuta \n\n"
-    #                        "  Valitse toiminto: ")
-    #         if choice.lower() == "ok":
-    #             os.remove(Path(__file__).parents[1]/"progress"/"save_data.json")
-    #         else:
-    #             self.main_menu()
-    #             return
-            
-    #     print("╭────────────────────────────────╮ \n"
-    #           "│ Luodaan uusi profiili.         │ \n"
-    #           "╰────────────────────────────────╯ \n")
-    #     self.name = input("  Nimi: ")
-    #     self.age = input("  Ikä:  ")
-    #     while True:
-    #         try:
-    #             int(self.age)
-    #         except ValueError:
-    #             self.age = input("  Anna ikä numerona: ")
-    #         else:
-    #             break
-    #     self.age = int(self.age)
-
-    #     if self.age < 12:
-    #         input("Olet alaikäinen, suljetaan sovellus...")
-    #         exit()
-    #     else:
-    #         input(f"Tervetuloa {self.name}! \n  [enter] = aloita peli")
-
-
-    # Pelaajan liikkuminen
+    # Algoritmi reitin löytämiseen
     def find_path(self, target):
         queue = deque([(self.location, [self.location])])
         visited = {self.location}
@@ -121,6 +86,8 @@ class User:
                     visited.add(neighbor)
                     queue.append((neighbor, path + [neighbor]))
 
+
+    # Pelaajan liikkuminen
     def move(self, location):
         messages = []
         path = self.find_path(location)
@@ -132,6 +99,7 @@ class User:
             self.location = step
 
         return messages
+
 
     # Sijainnin tutkiminen
     def search(self):

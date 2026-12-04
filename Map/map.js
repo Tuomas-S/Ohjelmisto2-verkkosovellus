@@ -157,22 +157,25 @@ function SetCharacterCoordinaterun(chosenpoint1) {
 }
 
 // At first get cuurent location from backend(send request via fetch ):
+
 async function getcurrentlocation() {
-  // try {
-  //     const response=await fetch("");
-  //     if (!response.ok){
-  //         throw new Error("Failed to get current location");
-  //     }
-  //     const responsejson=await response.json();
-  //     console.log(responsejson)
-  //     return responsejson
-  // }catch(error) {
-  //     console.error("Current location error:",error.message);
-  //     return error.message
-  // }
+  //try {
+  //const response = await fetch("http://127.0.0.1:5000/status");
+  //if (!response.ok) {
+  //throw new Error(`Failed to get current location:${response.status}`);
+  //}
+  //console.log(responsejson.location);
+  //currentlocation = responsejson.location;
+  //return currentlocation;
+  //catch (error) {
+  //console.error("Current location error:", error.message);
+  //return error.message;
+  //}
+  //}
   return "koti";
 }
 let currentlocation = null;
+
 async function main1() {
   currentlocation = await getcurrentlocation();
   SetCharacterCoordinate(currentlocation);

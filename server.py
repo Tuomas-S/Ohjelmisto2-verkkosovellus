@@ -1,20 +1,24 @@
 from pathlib import Path
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from game import *
 import json
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="Game-menu",
+    static_folder="Game-menu",
+    static_url_path=""
+)
 
 save = Path(__file__).parent / "progress" / "save_data.json"
 default = Path(__file__).parent / "progress" / "default_data.json"
 player.load_game(save if save.exists() else default)
 
 
-def new_game(name, age):
+def new_game():
     save.unlink(missing_ok=True)
     player.load_game(default)
-    player.name = name
-    player.age = age
+    player.save_game()
     return intro
 
 def response(messages):
@@ -28,15 +32,21 @@ def response(messages):
     return jsonify(data)
 
 
+@app.route("/", methods=["GET", "POST"])
+def index():
+    return render_template("Game.menu.html")
+
+
 @app.route("/new", methods=["GET", "POST"])
 def new():
-    with open("progress/default_data.json", "r", encoding="utf-8") as file:
-        data = json.load(file)
-    name = data.get("name", "Player")
-    age = int(data.get("age", 20))
-    messages = new_game(name, age)
+    player.load_game(default)
     player.save_game()
-    return response(messages)
+    return response(["Uusi peli luotu."])
+
+
+@app.route("/status", methods=["GET", "POST"])
+def status():
+    return response([])
 
 
 @app.route("/move/<locationName>", methods=["GET", "POST"])
@@ -65,5 +75,5 @@ def error_message(error):
 
 
 if __name__ == "__main__":
-    app.run(host='127.0.0.1', port=5000)
+    app.run(use_reloader=True, host='127.0.0.1', port=5000)
  
