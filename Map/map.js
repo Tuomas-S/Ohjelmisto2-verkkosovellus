@@ -148,6 +148,7 @@ function changcharacter(moving = true) {
     charrun.style.display = "none";
   }
 }
+
 function SetCharacterCoordinaterun(chosenpoint1) {
   const position = getComputedStyle(chosenpoint1);
   charidle.style.left = position.left;
@@ -157,24 +158,24 @@ function SetCharacterCoordinaterun(chosenpoint1) {
 }
 
 // At first get cuurent location from backend(send request via fetch ):
-
-async function getcurrentlocation() {
-  //try {
-  //const response = await fetch("http://127.0.0.1:5000/status");
-  //if (!response.ok) {
-  //throw new Error(`Failed to get current location:${response.status}`);
-  //}
-  //console.log(responsejson.location);
-  //currentlocation = responsejson.location;
-  //return currentlocation;
-  //catch (error) {
-  //console.error("Current location error:", error.message);
-  //return error.message;
-  //}
-  //}
-  return "koti";
-}
 let currentlocation = null;
+async function getcurrentlocation() {
+  try {
+    const response = await fetch("/status");
+    if (!response.ok) {
+      throw new Error(`Failed to get current location:${response.status}`);
+    }
+    const responsejson = await response.json();
+    console.log(responsejson.location);
+    currentlocation = String(responsejson.location || "")
+      .trim()
+      .toLowerCase();
+    return currentlocation;
+  } catch (error) {
+    console.error("Current location error:", error.message);
+    return error.message;
+  }
+}
 
 async function main1() {
   currentlocation = await getcurrentlocation();
@@ -206,6 +207,8 @@ function getRoutePoints(start, end) {
   return routes[key];
 }
 function changePointsStyle(array, delay = 400, lag = 120) {
+  console.log("debug array:", { currentlocation, array });
+  if (!Array.isArray(array)) return;
   changcharacter(true);
   let step = 0;
   for (let points of array) {
@@ -226,13 +229,36 @@ function changePointsStyle(array, delay = 400, lag = 120) {
   );
 }
 let destination = null;
-function getDestination(event) {
+async function getDestination(event) {
   destination = event.currentTarget.textContent.trim();
   showDestinationLocationVisual(destination);
   console.log(destination);
   const allpoint = getRoutePoints(currentlocation, destination);
   changePointsStyle(allpoint, 400);
+  await updateCurrentLocation(destination);
   return destination;
+}
+async function updateCurrentLocation(newLocation) {
+  const normalnew = String(newLocation || "")
+    .trim()
+    .toLowerCase();
+  currentlocation = normalnew;
+  try {
+    const res = await fetch("/status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ location: normalnew }),
+    });
+    if (!res.ok) {
+      throw new Error(`Status update failed: ${res.status}`);
+    }
+    const data = await res.json();
+    if (data && data.location) {
+      currentlocation = String(data.location).trim().toLowerCase();
+    }
+  } catch (err) {
+    console.error("Error updating location:", err);
+  }
 }
 
 const allbuttons = document.querySelectorAll(".loclable");
@@ -243,5 +269,6 @@ for (const buutton of allbuttons) {
 const exite = document.querySelector(".Exite");
 exite.addEventListener("click", exiteButton);
 function exiteButton(event) {
-  window.location.href = "../Game-menu/Game.menu.html";
+  event.preventDefault();
+  window.location.href = "/Game.menu.html";
 }

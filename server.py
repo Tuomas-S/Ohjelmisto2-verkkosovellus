@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template,send_from_directory,request
 from game import *
 import json
 
@@ -13,6 +13,8 @@ app = Flask(
 save = Path(__file__).parent / "progress" / "save_data.json"
 default = Path(__file__).parent / "progress" / "default_data.json"
 player.load_game(save if save.exists() else default)
+map_dir= Path(__file__).parent / "Map"
+map_html= map_dir / "map.html"
 
 
 def new_game():
@@ -36,6 +38,13 @@ def response(messages):
 def index():
     return render_template("Game.menu.html")
 
+@app.route("/Map",methods=["Get"])
+def map_page():
+    return send_from_directory(map_dir,"map.html")
+
+@app.route("/Map/<path:filename>",methods=["Get"])
+def map_allfiles(filename):
+    return send_from_directory(map_dir,filename)
 
 @app.route("/new", methods=["GET", "POST"])
 def new():
@@ -46,6 +55,15 @@ def new():
 
 @app.route("/status", methods=["GET", "POST"])
 def status():
+    if request.method=="POST":
+        data=request.get_json(silent=True) or {}
+        new_loc=str(data.get("location", "")).strip().lower()
+        if new_loc:
+            for loc in allLocations:
+                if loc.name.lower()==new_loc:
+                    player.location=loc
+                    break
+                    
     return response([])
 
 

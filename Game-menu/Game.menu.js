@@ -86,8 +86,7 @@ exitButton.addEventListener("click", () => {
 // CONFIRM EXIT
 
 confirmExitButton.addEventListener("click", () => {
-  window.location.href = "/Log-in-menu/Log-in.html"; 
-
+  window.location.href = "/Log-in-menu/Log-in.html";
 });
 
 // CANCEL EXIT
@@ -99,31 +98,30 @@ cancelExitButton.addEventListener("click", () => {
 // MAP BUTTON
 
 mapButton.addEventListener("click", () => {
-  window.location.href = "/Map/map.html";
+  window.location.href = "/Map";
 });
 
 // CURRENT LOCATION
 
 async function getCurrentLocation() {
-    try {
-        const response = await fetch("");
+  try {
+    const response = await fetch("");
 
-        if (!response.ok) {
-            throw new Error("Failed to get current location");
-        }
-
-        const responsejson = await response.json();
-
-        // Update the location text
-        document.getElementById("current-location").textContent =
-            responsejson.location;
-
-        // Change the background
-        changeLocationBackground(responsejson.location);
-
-    } catch (error) {
-        console.error("Current location error:", error);
+    if (!response.ok) {
+      throw new Error("Failed to get current location");
     }
+
+    const responsejson = await response.json();
+
+    // Update the location text
+    document.getElementById("current-location").textContent =
+      responsejson.location;
+
+    // Change the background
+    changeLocationBackground(responsejson.location);
+  } catch (error) {
+    console.error("Current location error:", error);
+  }
 }
 
 getCurrentLocation();
@@ -146,7 +144,7 @@ searchButton.addEventListener("click", () => {
   progressFill.style.width = "0%";
   progressNumbers[0].textContent = "0%";
 
-  const searchInterval = setInterval (() => {
+  const searchInterval = setInterval(() => {
     percentage += 2;
 
     progressFill.style.width = percentage + "%";
@@ -159,7 +157,8 @@ searchButton.addEventListener("click", () => {
         progress.classList.add("hidden");
         searchButton.disabled = false;
 
-        narrativeText.textContent = "Olet tutkinut alueen. Et löytänyt tällä kertaa mitään uutta.";
+        narrativeText.textContent =
+          "Olet tutkinut alueen. Et löytänyt tällä kertaa mitään uutta.";
       }, 500);
     }
   }, 50);
@@ -168,45 +167,45 @@ searchButton.addEventListener("click", () => {
 // CHANGE BACKGROUND BASED ON CURRENT LOCATION
 
 function changeLocationBackground(location) {
-    const game = document.getElementById("game");
+  const game = document.getElementById("game");
 
-    // All possible location backgrounds
-    const backgrounds = {
-        "koti": "bg-koti",
-        "metsä": "bg-metsa",
-        "kellari": "bg-kellari",
-        "keskusta": "bg-keskusta",
-        "varasto": "bg-varasto",
-        "vaja": "bg-vaja",
-        "kauppa": "bg-kauppa",
-        "raunio": "bg-raunio",
-        "pelto": "bg-pelto",
-        "kuja": "bg-kuja"
-    };
+  // All possible location backgrounds
+  const backgrounds = {
+    koti: "bg-koti",
+    metsä: "bg-metsa",
+    kellari: "bg-kellari",
+    keskusta: "bg-keskusta",
+    varasto: "bg-varasto",
+    vaja: "bg-vaja",
+    kauppa: "bg-kauppa",
+    raunio: "bg-raunio",
+    pelto: "bg-pelto",
+    kuja: "bg-kuja",
+  };
 
-    // Convert location to lowercase
-    const currentLocation = location.trim().toLowerCase();
+  // Convert location to lowercase
+  const currentLocation = location.trim().toLowerCase();
 
-    // Remove all previous background classes
-    game.classList.remove(
-        "bg-koti",
-        "bg-metsa",
-        "bg-kellari",
-        "bg-keskusta",
-        "bg-varasto",
-        "bg-vaja",
-        "bg-kauppa",
-        "bg-raunio",
-        "bg-pelto",
-        "bg-kuja"
-    );
+  // Remove all previous background classes
+  game.classList.remove(
+    "bg-koti",
+    "bg-metsa",
+    "bg-kellari",
+    "bg-keskusta",
+    "bg-varasto",
+    "bg-vaja",
+    "bg-kauppa",
+    "bg-raunio",
+    "bg-pelto",
+    "bg-kuja",
+  );
 
-    // Find and apply the new background
-    const backgroundClass = backgrounds[currentLocation];
+  // Find and apply the new background
+  const backgroundClass = backgrounds[currentLocation];
 
-    if (backgroundClass) {
-        game.classList.add(backgroundClass);
-    } else {
-        console.error("Unknown location:", location);
-    }
+  if (backgroundClass) {
+    game.classList.add(backgroundClass);
+  } else {
+    console.error("Unknown location:", location);
+  }
 }
