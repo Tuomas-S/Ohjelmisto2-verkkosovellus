@@ -86,7 +86,7 @@ exitButton.addEventListener("click", () => {
 // CONFIRM EXIT
 
 confirmExitButton.addEventListener("click", () => {
-  window.location.href = "/Log-in-menu/Log-in.html"; 
+  window.location.href = "/login_menu/login_menu.html";
 
 });
 
