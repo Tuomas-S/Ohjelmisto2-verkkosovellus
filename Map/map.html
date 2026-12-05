@@ -3,19 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/Map/map.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
       rel="stylesheet"
     />
-    <script src="map.js" defer></script>
+    <script src="/Map/map.js" defer></script>
     <title>Map</title>
   </head>
   <body>
     <div class="containermap" id="map">
-      <img class="compass" src="compass.jpeg" alt="compass" />
+      <img class="compass" src="/Map/compass.jpeg" alt="compass" />
+      <img
+        class="char-marker"
+        id="char-idle"
+        src="/Map/1_autumn_Idle_004.png"
+        alt="Idle"
+      />
+      <img
+        class="char-marker"
+        id="char-run"
+        src="/Map/1_autumn_Run_005.png"
+        alt="Run"
+      />
+      <button class="Exite" id="exite">EXIT</button>
       <button class="location" id="forest">
         <span class="loclable">metsä</span>
         <span class="locpin">📍</span>
@@ -67,17 +80,6 @@
         <span class="dot" id="koti-kellari8"></span>
         <span class="dot" id="koti-kellari9"></span>
         <span class="dot" id="koti-kellari10"></span>
-        <span class="dot" id="kellari-vaja11"></span>
-        <span class="dot" id="kellari-vaja12"></span>
-        <span class="dot" id="kellari-vaja13"></span>
-        <span class="dot" id="kellari-vaja14"></span>
-        <span class="dot" id="kellari-vaja15"></span>
-        <span class="dot" id="kellari-vaja16"></span>
-        <span class="dot" id="kellari-vaja17"></span>
-        <span class="dot" id="vaja-raunio18"></span>
-        <span class="dot" id="vaja-raunio19"></span>
-        <span class="dot" id="vaja-raunio20"></span>
-        <span class="dot" id="vaja-raunio21"></span>
         <span class="dot" id="raunio-pelto22"></span>
         <span class="dot" id="raunio-pelto23"></span>
         <span class="dot" id="raunio-pelto24"></span>
@@ -125,25 +127,13 @@
         <span class="dot" id="keskusta-kauppa67"></span>
         <span class="dot" id="keskusta-kauppa68"></span>
         <span class="dot" id="keskusta-kauppa69"></span>
-        <span class="dot" id="kauppa-pelto70"></span>
-        <span class="dot" id="kauppa-pelto71"></span>
-        <span class="dot" id="kauppa-pelto72"></span>
-        <span class="dot" id="kauppa-pelto73"></span>
-        <span class="dot" id="kauppa-pelto74"></span>
-        <span class="dot" id="kauppa-pelto75"></span>
-        <span class="dot" id="kauppa-pelto76"></span>
-        <span class="dot" id="kauppa-pelto77"></span>
-        <span class="dot" id="kauppa-pelto78"></span>
-        <span class="dot" id="kauppa-pelto79"></span>
-        <span class="dot" id="kauppa-pelto80"></span>
-        <span class="dot" id="kauppa-pelto81"></span>
-        <span class="dot" id="kauppa-pelto82"></span>
-        <span class="dot" id="kauppa-pelto83"></span>
-        <span class="dot" id="kauppa-pelto84"></span>
-        <span class="dot" id="kauppa-pelto85"></span>
-        <span class="dot" id="kauppa-pelto86"></span>
-        <span class="dot" id="kauppa-pelto87"></span>
-        <span class="dot" id="kauppa-pelto88"></span>
+        <span class="dot" id="metsä-vaja70"></span>
+        <span class="dot" id="metsä-vaja71"></span>
+        <span class="dot" id="metsä-vaja72"></span>
+        <span class="dot" id="metsä-vaja73"></span>
+        <span class="dot" id="metsä-vaja74"></span>
+        <span class="dot" id="metsä-vaja75"></span>
+        <span class="dot" id="metsä-vaja76"></span>
         <span class="dot" id="keskusta-kuja89"></span>
         <span class="dot" id="keskusta-kuja90"></span>
         <span class="dot" id="keskusta-kuja91"></span>
