@@ -24,11 +24,12 @@ def new_game():
     player.save_game()
     return intro
 
-def response(messages):
+def response(messages, route):
     messages.extend(after_action(player))
     data = {
         "messages": messages or [],
         "location": player.location.name,
+        "route": route,
         "inventory": [item.name for item in player.inventory],
         "status": player.status,
     }
@@ -56,7 +57,7 @@ def login_allfiles(filename):
 def new():
     player.load_game(default)
     player.save_game()
-    return response(["Uusi peli luotu."])
+    return response(["Uusi peli luotu."], [])
 
 
 @app.route("/status", methods=["GET", "POST"])
@@ -70,18 +71,18 @@ def status():
                     player.location=loc
                     break
                     
-    return response([])
+    return response([], [])
 
 
 @app.route("/move/<locationName>", methods=["GET", "POST"])
 def move(locationName):
     target = next(location for location in allLocations if location.name.lower() == locationName.lower())
-    return response(player.move(target))
+    return response(*player.move(target))
 
 
 @app.route("/search", methods=["GET", "POST"])
 def search():
-    return response(player.search())
+    return response(player.search(), [])
 
 
 @app.route("/use/<itemName>", methods=["GET", "POST"])
@@ -89,13 +90,13 @@ def use(itemName):
     item = next((item for item in player.inventory if item.name.lower() == itemName.lower()), None)
     if item is None:
         return response(["Esinettä ei löytynyt inventaariostasi."])
-    return response(player.item_use(item))
+    return response(player.item_use(item), [])
 
 
 @app.errorhandler(Exception)
 def error_message(error):
     code = getattr(error, "code", 500)
-    return response([f"Virhekoodi {code}, tarkista osoite."]), code
+    return response([f"Virhekoodi {code}, tarkista osoite."], []), code
 
 
 if __name__ == "__main__":
