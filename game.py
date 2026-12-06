@@ -106,8 +106,8 @@ def check_clear_field(player):
 
 def clear_field_done(player):
     pelto.searchText = "Rakennustyömaasi pistää inhottavasti silmään. Ei ehkä mikään kaunein näky, mutta ajatus on nyt tärkein."
-    return ["Onneksi sait suurimman osan alueesta siistittyä. Nyt sinun kannattaa hakea kaupasta työkalut ja rakennusmateriaalit."], "Käy kaupassa"
-    # Siirtyy go_shopping osioon
+    return ["Onneksi sait suurimman osan alueesta siistittyä. Nyt sinun kannattaa hakea kaupasta työkalut ja rakennusmateriaalit."], "Hanki jostain rahaa"
+    # Siirtyy earn_money osioon
 
 
 def check_escape_cellar(player):
@@ -124,7 +124,7 @@ def escape_cellar_done(player):
     # Siirtyy buy_supplies osioon
 
 
-def go_shopping_done(player):
+def earn_money_done(player):
     kauppa.hasItem.extend([työkalut, materiaalit])
     työkalut.foundText = "Ihailet kiiltäviä työvälineitä ja päätät ottaa niitä ihan runsaasti. Mukaasi lähtee vasara, pihdit, saha, mittanauha, sekä Milwaukeen ruuvinväännin."
     rahaa.usedText = "Mikä mäihä! Oravan antamat rahat menivät hyvään käyttöön. Säästät huomattavasti rahaa ja nyt voit jopa tilata huoltomiehet tarkistamaan kellarisi hajuhaittojen lähteen."
@@ -204,9 +204,9 @@ missions = {
         "on_action": check_escape_cellar,
         "completed": escape_cellar_done,
     },
-    "Käy kaupassa": {
-        "required": lambda player: player.location == metsä,
-        "completed": go_shopping_done,
+    "Hanki jostain rahaa": {
+        "required": lambda player: player.location != pelto and player.location != raunio,
+        "completed": earn_money_done,
     },
     "Osta rakennustarvikkeet": {
         "required": lambda player: kauppa in rahaa.usedIn,
