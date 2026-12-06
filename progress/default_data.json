@@ -194,7 +194,7 @@
         {
             "name": "Varasto",
             "searchText": "Laitat varaston valot päälle. Tomua kaikkialla. Et välttämättä halua lorvailla täällä turhan kauaa ellet halua tuberkuloosia.",
-            "isLocked": true,
+            "isLocked": false,
             "lockedText": "Rakennuksen ovi on lukossa. Anna 5-numeroinen koodi päästäksesi sisään:",
             "hasItem": [
                 "Kirjat"
