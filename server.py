@@ -54,16 +54,7 @@ def new():
 
 
 @app.route("/status", methods=["GET", "POST"])
-def status():
-    if request.method=="POST":
-        data=request.get_json(silent=True) or {}
-        new_loc=str(data.get("location", "")).strip().lower()
-        if new_loc:
-            for loc in allLocations:
-                if loc.name.lower()==new_loc:
-                    player.location=loc
-                    break
-                    
+def status():                  
     return response([])
 
 
