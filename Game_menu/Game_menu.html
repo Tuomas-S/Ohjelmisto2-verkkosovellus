@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Menu</title>
-    <link rel="stylesheet" href="Game-menu.css" />
-    <script src="Game.menu.js" defer></script>
+    <link rel="stylesheet" href="Game_menu.css" />
+    <script src="Game_menu.js" defer></script>
   </head>
 
   <body>
@@ -38,58 +38,6 @@
         </div>
       </header>
 
-      <!-- Location screens -->
-      <section class="location" id="forest" hidden>
-        <h2>Metsä</h2>
-      </section>
-
-      <section class="location" id="house">
-        <h2>Koti</h2>
-      </section>
-
-      <section class="location" id="cellar" hidden>
-        <h2>Kellari</h2>
-      </section>
-
-      <section class="location" id="city" hidden>
-        <h2>Keskusta</h2>
-      </section>
-
-      <section class="location" id="storage" hidden>
-        <h2>Varasto</h2>
-      </section>
-
-      <section class="location" id="shed" hidden>
-        <h2>Vaja</h2>
-      </section>
-
-      <section class="location" id="store" hidden>
-        <h2>Kauppa</h2>
-      </section>
-
-      <section class="location" id="ruins" hidden>
-        <h2>Raunio</h2>
-      </section>
-
-      <section class="location" id="field" hidden>
-        <h2>Pelto</h2>
-      </section>
-
-      <section class="location" id="alley" hidden>
-        <h2>Kuja</h2>
-      </section>
-
-      <!-- Center item detail -->
-      <section class="modal hidden" id="item-modal">
-        <article class="panel item-card">
-          <figure class="item-media"> <img id="item-image"/> </figure>
-          <h3 id="item-name">Esineen nimi</h3>
-          <p id="item-description">Esineen kuvaus tulee tähän...</p>
-          <button class="card-button secondary" id="close-modal-button">Sulje </button>
-          <button class="card-button primary" id="use-item-button"> Käytä esinettä </button>
-        </article>
-      </section>
-
       <!-- Center main box -->
       <section class="center panel">
         <!-- Top mission bar -->
@@ -107,6 +55,29 @@
               lähtöä.
             </span>
           </div>
+
+          <!-- Item details replace the narrative while open -->
+          <section class="item-panel hidden" id="item-modal">
+            <article class="panel item-card">
+              <figure class="item-media">
+                <img id="item-image" alt="" hidden />
+              </figure>
+
+              <div class="item-details">
+                <h3 id="item-name">Esineen nimi</h3>
+                <p id="item-description">Esineen kuvaus tulee tähän...</p>
+              </div>
+
+              <div class="item-actions">
+                <button class="card-button primary" id="use-item-button">
+                  Käytä esinettä
+                </button>
+                <button class="card-button secondary" id="close-modal-button">
+                  Sulje
+                </button>
+              </div>
+            </article>
+          </section>  
 
             <!-- Exit confirmation -->
           <div class="exit-confirmation hidden" id="exit-confirmation">
@@ -174,7 +145,7 @@
               <p>
                 Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
                 kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
-                mihin jäit valitsemalla "Jatka peliä".
+                mihin jäit valitsemalla "Jatka".
               </p>
             </div>
           </div>

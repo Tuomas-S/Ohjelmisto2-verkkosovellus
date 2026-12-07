@@ -5,7 +5,7 @@
   aspect-ratio: 1138/766;
   margin: 40px auto;
 
-  background-image: url("Map.jpeg");
+  background-image: url("/Map/Map.jpeg");
   background-size: cover;
   border: 3px solid #5c4028;
   border-radius: 16px;
@@ -565,3 +565,4 @@
   background-color: #e81111;
   color: #ffffff;
 }
+

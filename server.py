@@ -1,12 +1,12 @@
 from pathlib import Path
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, redirect, render_template, send_from_directory, url_for
 from game import *
 import json
 
 app = Flask(
     __name__,
-    template_folder="Game-menu",
-    static_folder="Game-menu",
+    template_folder="Game_menu",
+    static_folder="Game_menu",
     static_url_path=""
 )
 
@@ -27,6 +27,7 @@ def response(messages):
         "messages": messages or [],
         "location": player.location.name,
         "inventory": [item.name for item in player.inventory],
+        "itemDescriptions": {item.name: item.description for item in allItems},
         "status": player.status,
     }
     return jsonify(data)
@@ -34,14 +35,38 @@ def response(messages):
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template("Game.menu.html")
+    return send_from_directory(Path(__file__).parent / "Login_menu", "Login.html")
+
+
+@app.route("/game")
+def game_menu():
+    return render_template("Game_menu.html")
+
+
+@app.route("/Map")
+def map_page():
+    return send_from_directory(Path(__file__).parent / "Map", "map.html")
+
+
+@app.route("/Map/<path:filename>")
+def map_files(filename):
+    return send_from_directory(Path(__file__).parent / "Map", filename)
+
+
+@app.route("/Pictures/<path:filename>")
+def picture_files(filename):
+    return send_from_directory(Path(__file__).parent / "Pictures", filename)
+
+
+@app.route("/Login_menu/<path:filename>")
+def login_menu_files(filename):
+    return send_from_directory(Path(__file__).parent / "Login_menu", filename)
 
 
 @app.route("/new", methods=["GET", "POST"])
 def new():
-    player.load_game(default)
-    player.save_game()
-    return response(["Uusi peli luotu."])
+    new_game()
+    return redirect(url_for("game_menu"))
 
 
 @app.route("/status", methods=["GET", "POST"])
@@ -76,4 +101,3 @@ def error_message(error):
 
 if __name__ == "__main__":
     app.run(use_reloader=True, host='127.0.0.1', port=5000)
- 
