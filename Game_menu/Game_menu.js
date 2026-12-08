@@ -302,7 +302,7 @@ mapButton.addEventListener("click", () => {
 // Open the End Game Menu when the player clicks the button.
 
 endGameButton.addEventListener("click", () => {
-    window.location.href = "/end-game";
+    window.location.href = "/end_game";
 });
 
 // ITEM CARD AND USE HANDLERS

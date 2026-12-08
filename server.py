@@ -62,10 +62,10 @@ def picture_files(filename):
 def login_menu_files(filename):
     return send_from_directory(Path(__file__).parent / "Login_menu", filename)
 
-@app.route("/end-game")
+@app.route("/end_game")
 def end_game_menu():
     return send_from_directory(
-        Path(__file__).parent / "End_game_menu",
+        Path(__file__).parent / "end_game_button",
         "end_game_menu.html",
     )
 
