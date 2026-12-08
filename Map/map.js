@@ -1,5 +1,5 @@
 "use strict";
-//At first make an object from all points that its key is the name of route and its value is all points along the origin and destination
+//Make an object from all points that its key is the name of route and its value is all points along the origin and destination:
 const routes = {
   "koti->keskusta": [
     "koti-keskusta1",
@@ -233,6 +233,7 @@ const routes = {
   ],
 };
 
+// In this object store all coordinates (left,top) for each location:
 const locationcoordinate = {
   metsä: { left: "57%", top: "40%" },
   koti: { left: "60%", top: "15%" },
@@ -245,8 +246,11 @@ const locationcoordinate = {
   pelto: { left: "60%", top: "70%" },
   kuja: { left: "20%", top: "9%" },
 };
+// Select map characters (standing and walking states)
 const charidle = document.querySelector("#char-idle");
 const charrun = document.querySelector("#char-run");
+
+// Set coordinates for characters based on the locations coordinate.
 function SetCharacterCoordinate(locationName) {
   const key = String(locationName || "")
     .trim()
@@ -257,6 +261,8 @@ function SetCharacterCoordinate(locationName) {
   charrun.style.left = coord.left;
   charrun.style.top = coord.top;
 }
+
+// Toggles the character between the standing and walkig states.
 function changcharacter(moving = true) {
   if (moving === true) {
     charidle.style.display = "none";
@@ -267,6 +273,7 @@ function changcharacter(moving = true) {
   }
 }
 
+//Moves the character step by step along the path points by matching each point's position.
 function SetCharacterCoordinaterun(chosenpoint1) {
   const position = getComputedStyle(chosenpoint1);
   charidle.style.left = position.left;
@@ -275,7 +282,7 @@ function SetCharacterCoordinaterun(chosenpoint1) {
   charrun.style.top = position.top;
 }
 
-// At first get cuurent location from backend(send request via fetch ):
+//Get cuurent location from backend(send request via fetch ):
 let currentlocation = null;
 async function getcurrentlocation() {
   try {
@@ -295,6 +302,7 @@ async function getcurrentlocation() {
   }
 }
 
+//Clear the cuurent location from all labels by adding class.
 function showCurrentLocationVisual(currentlocation1) {
   const norm = String(currentlocation1 || "")
     .trim()
@@ -308,6 +316,7 @@ function showCurrentLocationVisual(currentlocation1) {
   }
 }
 
+//Clear destination from all labels by adding class.
 function showDestinationLocationVisual(Destination1) {
   const norm = String(Destination1 || "")
     .trim()
@@ -320,12 +329,15 @@ function showDestinationLocationVisual(Destination1) {
     }
   }
 }
+//Call functions related to cuurent location
 async function main1() {
   await getcurrentlocation();
   SetCharacterCoordinate(currentlocation);
   showCurrentLocationVisual(currentlocation);
 }
 main1();
+
+//
 function getRoutePoints(start, end) {
   const from = String((start || "").trim().toLowerCase());
   const to = String(end || "")
@@ -337,29 +349,6 @@ function getRoutePoints(start, end) {
   if (Array.isArray(routes[directkey])) {
     return routes[directkey];
   }
-  const newmap = new Map();
-  for (const key of Object.keys(routes)) {
-    const [a, b] = key.split("->");
-    if (!a || !b || !Array.isArray(routes[key])) continue;
-    if (!newmap.has(a)) newmap.set(a, []);
-    newmap.get(a).push({ next: b, routeKey: key });
-  }
-  const queue = [{ node: from, edgeKeys: [] }];
-  const visited = new Set([from]);
-  while (queue.length > 0) {
-    const { node, edgeKeys } = queue.shift();
-    const neighbors = newmap.get(node) || [];
-    for (const { next, routeKey } of neighbors) {
-      if (visited.has(next)) continue;
-      const nextEdges = [...edgeKeys, routeKey];
-      if (next === to) {
-        return nextEdges.flatMap((k) => routes[k]);
-      }
-      visited.add(next);
-      queue.push({ node: next, edgeKeys: nextEdges });
-    }
-  }
-  return undefined;
 }
 function getPointsFromSteps(steps) {
   let combined = [];
@@ -424,25 +413,18 @@ async function getDestination(event) {
 
   console.log(destination);
   const data1 = await updateCurrentLocation(destination);
-  if (prevlocation !== destination && currentlocation !== destination) {
-    SetCharacterCoordinate(currentlocation);
-    showCurrentLocationVisual(currentlocation);
-    alert("Tämä paikka on lukittu!");
-    return destination;
+  if (!data1) return destination;
+  if (Array.isArray(data1.messages) && data1.messages.length > 0) {
+    alert(data1.messages.join("\n"));
   }
-
-  const allpoint = getRoutePoints(prevlocation, currentlocation);
-  if (
-    Array.isArray(allpoint) &&
-    allpoint.length > 0 &&
-    currentlocation !== prevlocation
-  ) {
+  const routstep = Array.isArray(data1.route) ? data1.route : [];
+  const allpoint = getPointsFromSteps(routstep);
+  if (Array.isArray(allpoint) && allpoint.length > 0) {
     changePointsStyle(allpoint, 400);
   } else {
     SetCharacterCoordinate(currentlocation);
     showCurrentLocationVisual(currentlocation);
   }
-
   return destination;
 }
 
