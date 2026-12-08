@@ -1,0 +1,33 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+min-height: 100vh;
+font-family: Arial, sans-serif;
+color: #ffffff;
+}
+
+.credits-panel h1 {
+color: #b9d99b;
+font-size: 32px;
+}
+
+.game-review h2 {
+color: #b9d99b;
+font-size: 20px;
+
+text-align: center;
+}
+
+.credits h2 {
+color: #b9d99b;
+font-size: 20px;
+}
+
+.credits p {
+color: rgba(255, 255, 255, 0.8);
+line-height: 1.6;
+}
