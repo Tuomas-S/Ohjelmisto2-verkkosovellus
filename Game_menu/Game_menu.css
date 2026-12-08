@@ -1,73 +1,74 @@
+
 /* BACKGROUNDS: LOCATION SCENES */
 
 /* Koti */
 #game.bg-koti {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/koti.avif");
+    url("/Pictures/KOTI.jpg");
 }
 
 /* Metsä */
 #game.bg-metsa {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/METSÄ.jpg");
 }
 
 /* Kellari */
 #game.bg-kellari {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/KELLARI.png");
 }
 
 /* Keskusta */
 #game.bg-keskusta {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/KESKUSTA.jpg");
 }
 
 /* Varasto */
 #game.bg-varasto {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/VARASTO.jpeg");
 }
 
 /* Vaja */
 #game.bg-vaja {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/VAJA.png");
 }
 
 /* Kauppa */
 #game.bg-kauppa {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/KAUPPA.jpg");
 }
 
 /* Raunio */
 #game.bg-raunio {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/RAUNIO.jpg");
 }
 
 /* Pelto */
 #game.bg-pelto {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/PELTO.jpg");
 }
 
 /* Kuja */
 #game.bg-kuja {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("");
+    url("/Pictures/KUJA.jpeg");
 }
 
 /* TOP BAR: MENU AND INVENTORY */
@@ -105,7 +106,7 @@
 .right-corner-button:hover {
   background: rgba(65, 105, 75, 0.75);
   border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-2px); /* When you hover over a button, it goes up by 2 pixels. */
+  transform: translateY(-2px);
 }
 
 /* INVENTORY COUNT BADGE */
@@ -131,7 +132,7 @@
   position: relative;
 }
 
-/* Open dropdown: fully visible and returned to its normal position. */
+/* Open dropdown */
 .dropdown {
   position: absolute;
   top: 55px;
@@ -143,7 +144,6 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
 
-  /* Blurs the content behind the dropdown for a frosted-glass effect. */
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
 
@@ -159,13 +159,13 @@
   min-width: 230px;
 }
 
-/* Shared visibility utility used by hidden panels and overlays. */
+/* Shared visibility utility */
 .hidden,
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
-/* Dropdown entries, hover states, titles, and empty-inventory text. */
+/* Dropdown entries */
 .dropdown button {
   display: block;
   width: 100%;
@@ -217,7 +217,6 @@
   backdrop-filter: blur(10px);
 }
 
-/* Confirmation prompt and its paired action buttons. */
 .exit-confirmation p {
   font-size: 16px;
   margin-bottom: 20px;
@@ -274,7 +273,6 @@
   font-size: 25px;
 }
 
-/* Text content within the instructions overlay. */
 .instructions-content {
   max-width: 750px;
   margin: 0 auto;
@@ -309,7 +307,7 @@
 
 .close-instructions:hover {
   background: rgba(160, 55, 55, 0.75);
-  transform: scale(1.05); /* On hover, enlarges the button by 5%. */
+  transform: scale(1.05);
 }
 
 /* BOX: MAIN GAME PANEL */
@@ -339,7 +337,7 @@
   gap: 30px;
 }
 
-/* MISSION BAR: CURRENT OBJECTIVE */
+/* MISSION BAR */
 
 .mission {
   display: flex;
@@ -348,21 +346,15 @@
 
   padding: 18px 22px;
 
-  /* More visible background */
   background: rgba(105, 135, 85, 0.16);
-
-  /* Visible border */
   border: 1px solid rgb(197, 197, 16);
-
   border-radius: 12px;
 
-  /* Subtle depth */
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
 
   backdrop-filter: blur(10px);
 }
 
-/* Distinguishes the objective label from its current value. */
 .mission-title {
   font-weight: bold;
   color: #b9d99b;
@@ -411,7 +403,6 @@
   gap: 18px;
 }
 
-/* Percentage labels and the fill track for the search animation. */
 .progress-number {
   font-size: 13px;
   color: #b4d69b;
@@ -435,7 +426,7 @@
 
   background: linear-gradient(90deg, #577d4e, #a4ca83);
   border-radius: 20px;
-  transition: width 0.1s linear; /* Smoothly animates the fill width as it changes. */
+  transition: width 0.1s linear;
 }
 
 .progress-name {
@@ -460,10 +451,11 @@
   gap: 20px;
 }
 
-/* BUTTONS: SEARCH, MAP, AND ITEM ACTIONS */
+/* BUTTONS: SEARCH, MAP, END GAME, AND ITEM ACTIONS */
 
 .search-button,
 .map-button,
+.end-game-button,
 .card-button {
   border-radius: 9px;
   padding: 13px 22px;
@@ -476,16 +468,28 @@
 
 .search-button:hover,
 .map-button:hover,
+.end-game-button:hover,
 .card-button:hover {
   background: rgba(125, 175, 105, 0.8);
-  transform: translateY(-2px); /* When you hover over a button, it goes up by 2 pixels. */
+  transform: translateY(-2px);
 }
+
+/* Keep the End Game button between Search and Map */
+.endgame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SEARCH BUTTON: DISABLED STATE */
 
 .search-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  transform: none; /* Removes the hover movement while disabled. */
+  transform: none;
 }
+
+/* MAP */
 
 .map {
   display: flex;
@@ -499,17 +503,12 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* Emphasizes the current location within the map control. */
 #current-location {
   color: #b4d69b;
   font-weight: bold;
 }
 
-/* 
-ITEM BOX: INLINE INVENTORY DETAILS
-This panel uses the middle area instead of covering the game panel.
-The card places the image and description side by side, with actions below. 
-*/
+/* ITEM BOX */
 
 .item-panel {
   width: 100%;
@@ -520,7 +519,6 @@ The card places the image and description side by side, with actions below.
   align-items: stretch;
 }
 
-/* Main item layout: image and description above a full-width action row. */
 .item-card {
   width: min(900px, 100%);
   height: 100%;
@@ -534,7 +532,6 @@ The card places the image and description side by side, with actions below.
   gap: 16px;
 }
 
-/* Image frame; its contents stay within the available space. */
 .item-media {
   min-height: 250px;
   margin: 0;
@@ -550,15 +547,14 @@ The card places the image and description side by side, with actions below.
   overflow: hidden;
 }
 
-/* Preserve the image proportions while fitting it inside the frame. */
 .item-media img {
   width: 100%;
   height: 100%;
   max-height: 100%;
-  object-fit: contain;
+  object-fit: fill;
+  border-radius: 8px;
 }
 
-/* Long descriptions scroll here without resizing the outer game panel. */
 .item-details {
   min-width: 0;
   min-height: 0;
@@ -578,7 +574,6 @@ The card places the image and description side by side, with actions below.
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Use and Close buttons sit together below the item details. */
 .item-actions {
   grid-column: 1 / -1;
 
@@ -594,7 +589,7 @@ The card places the image and description side by side, with actions below.
 .card-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  transform: none; /* Removes the hover movement while disabled. */
+  transform: none;
 }
 
 .secondary {
@@ -604,9 +599,11 @@ The card places the image and description side by side, with actions below.
 .primary {
   background: rgba(100, 145, 85, 0.7);
 }
-/* experiment for phone screen 
-NARROW-SCREEN OVERRIDES
 
+/* EXPERIMENT FOR PHONE SCREEN
+   Your original mobile media query remains commented out. */
+
+/*
 @media (max-width: 600px) {
   #game {
     padding: 100px 15px 25px;
@@ -645,7 +642,8 @@ NARROW-SCREEN OVERRIDES
   }
 
   .search-button,
-  .map-button {
+  .map-button,
+  .end-game-button {
     width: 100%;
   }
 
@@ -691,20 +689,19 @@ NARROW-SCREEN OVERRIDES
 */
 
 /* GLOBAL RESET AND BASE ELEMENT STYLES */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Base page typography and minimum viewport height. */
 body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: #ffffff;
 }
 
-/* Shared font, color, pointer, and transition for buttons. */
 button {
   font-family: inherit;
   color: white;
@@ -712,7 +709,7 @@ button {
   transition: 0.25s ease;
 }
 
-button:focus-visible { /* when using tab to navigate, shows a visible outline for accessibility */
+button:focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 3px;
 }
@@ -730,13 +727,11 @@ button:focus-visible { /* when using tab to navigate, shows a visible outline fo
 
   padding: 110px 25px 45px;
 
-  /* Background settings */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
 
-  /* Default background */
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.55), rgba(5, 15, 12, 0.65));
 }
@@ -744,32 +739,29 @@ button:focus-visible { /* when using tab to navigate, shows a visible outline fo
 /* DROPDOWN MENU TRANSITIONS */
 
 .dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0); /* Keeps the visible dropdown at its normal position. */
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 
-/* Fade and slide smoothly; keep visibility immediate while opening. */
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0s linear;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear;
 }
 
-/* Closed dropdown: remain renderable long enough for the fade-out transition. */
 .dropdown.hidden {
-    display: block !important;
+  display: block !important;
 
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 
-    transform: translateY(-10px); /* Moves the hidden dropdown 10 pixels upward. */
+  transform: translateY(-10px);
 
-    /* Delay hiding until the opacity and upward-slide transitions finish. */
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0s linear 0.25s;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
 }
 
 @media (max-height: 650px) {

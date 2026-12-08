@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fi">
   <head>
@@ -43,7 +44,6 @@
         <!-- Top mission bar -->
         <div class="mission">
           <div class="mission-title">Tehtävä:</div>
-
           <span id="mission-text"> Pakkaa tavarasi mukaan </span>
         </div>
 
@@ -77,9 +77,9 @@
                 </button>
               </div>
             </article>
-          </section>  
+          </section>
 
-            <!-- Exit confirmation -->
+          <!-- Exit confirmation -->
           <div class="exit-confirmation hidden" id="exit-confirmation">
             <p>Haluatko varmasti poistua pelistä?</p>
 
@@ -89,7 +89,7 @@
             </div>
           </div>
 
-              <!-- Search bar 0-100%-->
+          <!-- Search bar 0-100% -->
           <div class="progress hidden" id="progress">
             <span class="progress-number">0%</span>
             <div class="progress-track">
@@ -106,6 +106,13 @@
             Tutki aluetta
           </button>
 
+          <!-- This button appears only when the game is completed -->
+          <div class="endgame">
+            <button class="end-game-button hidden" id="end-game-button">
+              Pelin lopetus
+            </button>
+          </div>
+
           <div class="map">
             <button class="map-button" id="map-button">Avaa kartta</button>
 
@@ -115,39 +122,39 @@
             </div>
           </div>
         </div>
-          <!-- Instructions -->
+
+        <!-- Instructions -->
         <section class="instructions-overlay hidden" id="instructions-overlay">
           <button class="close-instructions" id="close-instructions">
-            &times; <!-- X mark -->
+            &times;
           </button>
 
           <h2>Ohjeet</h2>
           <div class="instructions-content">
             <p>Tervetuloa peliin!</p>
-              <p>
-                Pelin tavoitteena on rakentaa koulu. Voit tutkia eri alueita,
-                vaihtaa sijaintia, avata inventaarion ja käyttää sieltä
-                esineitä. Kaikkia esineitä ei voi aina käyttää eikä kaikkiin
-                sijainteihin pääse. Peli kuitenkin kertoo jos näin on.
-              </p>
-              <p>
-                Voit valita eri toimintoja kirjoittamalla niitä vastaavat
-                numerot. Valikossa saattaa myös olla kerrottu mitä pelaajan
-                tulee tehdä edetäkseen. Voit kirjoittaa inventaariossa esineen
-                nimen käyttääksesi sen. Paikkaa vaihtaessa sinun tulee
-                kirjoittaa sijainnin nimi, johon haluat siirtyä.
-              </p>
-              <p>
-                Pääset teksteissä eteenpäin painamalla enteriä näppäimistössäsi.
-                Osassa valikoista lukee "[enter] = takaisin", jolloin pääset
-                edelliseen valikkoon painamalla kyseistä näppäintä.
-              </p>
-              <p>
-                Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
-                kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
-                mihin jäit valitsemalla "Jatka".
-              </p>
-            </div>
+            <p>
+              Pelin tavoitteena on rakentaa koulu. Voit tutkia eri alueita,
+              vaihtaa sijaintia, avata inventaarion ja käyttää sieltä
+              esineitä. Kaikkia esineitä ei voi aina käyttää eikä kaikkiin
+              sijainteihin pääse. Peli kuitenkin kertoo jos näin on.
+            </p>
+            <p>
+              Voit valita eri toimintoja kirjoittamalla niitä vastaavat
+              numerot. Valikossa saattaa myös olla kerrottu mitä pelaajan
+              tulee tehdä edetäkseen. Voit kirjoittaa inventaariossa esineen
+              nimen käyttääksesi sen. Paikkaa vaihtaessa sinun tulee
+              kirjoittaa sijainnin nimi, johon haluat siirtyä.
+            </p>
+            <p>
+              Pääset teksteissä eteenpäin painamalla enteriä näppäimistössäsi.
+              Osassa valikoista lukee "[enter] = takaisin", jolloin pääset
+              edelliseen valikkoon painamalla kyseistä näppäintä.
+            </p>
+            <p>
+              Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
+              kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
+              mihin jäit valitsemalla "Jatka".
+            </p>
           </div>
         </section>
       </section>

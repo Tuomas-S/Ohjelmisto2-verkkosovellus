@@ -1,3 +1,4 @@
+
 // MENU
 // Connect JavaScript to the menu elements in the HTML.
 
@@ -34,6 +35,7 @@ const useItemButton = document.getElementById("use-item-button");
 
 const searchButton = document.getElementById("search-button");
 const mapButton = document.getElementById("map-button");
+const endGameButton = document.getElementById("end-game-button");
 
 const narrativeText = document.getElementById("narrative-text");
 const narrative = narrativeText.closest(".narrative");
@@ -43,15 +45,12 @@ const progressFill = document.getElementById("progress-fill");
 const progressNumbers = progress.querySelectorAll(".progress-number");
 
 // STATE AND DISPLAY DATA
-// Variables and text used to display the current game state.
 
-// Stores the latest inventory received from the server.
 let currentInventory = [];
-// Stores the selected item; null means no item is selected.
 let selectedItemName = null;
-// Filled with item descriptions received from the server.
+
 const itemDescriptions = {};
-// Text shown in the main game area for each location.
+
 const locationDescriptions = {
     koti: "Olet kotona. Tutki aluetta löytääksesi tarvittavat varusteet ennen lähtöä.",
     kellari: "Kellarin ilma on pölyinen ja kostea. Tavaroiden seasta saattaa löytyä jotain hyödyllistä.",
@@ -64,33 +63,27 @@ const locationDescriptions = {
     pelto: "Ryteikköinen pelto voisi sopia koulun rakennuspaikaksi, kunhan se saadaan ensin raivattua.",
     vaja: "Metsän reunassa seisova vaja on ränsistynyt. Sen sisällä näkyy työvälineitä, mutta ovi voi olla lukossa."
 };
-// Add an image URL when an item's picture is ready; empty values hide the image.
+
 const itemImageUrls = {
-    "Kärryt": "",
-    "Kirjat": "",
-    "Työkalut": "",
-    "Rakennuslupa": "",
-    "Sorkkarauta": "",
-    "Avain": "",
-    "Harava": "",
-    "Rahaa": "",
-    "Materiaalit": "",
-    "Romua": "",
-    "Yöpuku": ""
+    "Kärryt": "/Pictures/KÄRRYT.jpeg",
+    "Kirjat": "/Pictures/KIRJAT.jpeg",
+    "Työkalut": "/Pictures/TYÖKALUT.jpeg",
+    "Rakennuslupa": "/Pictures/RAKENNUSLUPA.jpeg",
+    "Sorkkarauta": "/Pictures/SORKKARAUTA.jpeg",
+    "Avain": "/Pictures/AVAIN.jpeg",
+    "Harava": "/Pictures/HARAVA.jpeg",
+    "Rahaa": "/Pictures/RAHAA.jpeg",
+    "Materiaalit": "/Pictures/MATERIAALIT.jpeg",
+    "Romua": "/Pictures/ROMUA.jpeg",
+    "Yöpuku": "/Pictures/YÖPUKU.jpeg"
 };
 
 // API AND GAME STATE
-// Functions for requesting data from Flask and updating the page.
 
-// Fetches JSON from the server and turns failed responses into readable errors.
-// Fetch JSON from a Flask route and report unsuccessful responses.
 async function requestGameData(path) {
-    // Send the request and wait for the server's response.
     const response = await fetch(path);
-    // Convert the response body from JSON into a JavaScript object.
     const data = await response.json();
 
-    // Treat HTTP errors as exceptions so the calling catch block can handle them.
     if (!response.ok) {
         throw new Error(data.messages?.join(" ") || `Request failed: ${response.status}`);
     }
@@ -103,14 +96,13 @@ function getCurrentMission(status) {
     missionText.textContent = status;
 }
 
-// Rebuild the inventory list so it matches the latest data from the server.
+// Rebuild the inventory list.
 function updateInventory(inventory) {
     currentInventory = inventory;
     inventoryCount.textContent = String(inventory.length);
-    // Clear the old item buttons before adding the updated list.
+
     inventoryList.replaceChildren();
 
-    // Show a message if the player has no items.
     if (inventory.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.className = "menu-item";
@@ -119,25 +111,26 @@ function updateInventory(inventory) {
         return;
     }
 
-    // Create one button for each item in the inventory.
     inventory.forEach((name) => {
         const itemButton = document.createElement("button");
         itemButton.type = "button";
         itemButton.textContent = name;
-        // Open the item's detail card when its button is clicked.
+
         itemButton.addEventListener("click", () => openItem(name));
+
         inventoryList.appendChild(itemButton);
     });
 }
 
 // Update the page using the latest game data received from Flask.
 function updateGameState(data) {
-    // Update the location only when the server provided a text value.
+    // Update the location.
     if (typeof data.location === "string") {
         document.getElementById("current-location").textContent = data.location;
         changeLocationBackground(data.location);
-        // Normalize the name before looking up its location description.
+
         const description = locationDescriptions[data.location.trim().toLowerCase()];
+
         if (description) {
             narrativeText.textContent = description;
         }
@@ -148,19 +141,26 @@ function updateGameState(data) {
         getCurrentMission(data.status);
     }
 
-    // Update the inventory only if the response contains an array.
+    // Update the inventory.
     if (Array.isArray(data.inventory)) {
         updateInventory(data.inventory);
     }
 
+    // Update item descriptions.
     if (
         data.itemDescriptions &&
         typeof data.itemDescriptions === "object" &&
         !Array.isArray(data.itemDescriptions)
     ) {
-        // Copy the server's descriptions into the existing object.
         Object.assign(itemDescriptions, data.itemDescriptions);
     }
+
+    // END GAME BUTTON
+    // Show the button only when the game has been completed.
+    endGameButton.classList.toggle(
+        "hidden",
+        String(data.status).toLowerCase() !== "peli läpäisty"
+    );
 }
 
 // Load the saved game state from the /status route.
@@ -174,34 +174,32 @@ async function loadGameState() {
 }
 
 // ITEM CARD
-// Functions for showing an item's name, description, and image.
 
-// Displays the selected item's name and description in the card.
 function getItemDescription(itemName) {
     itemNameText.textContent = itemName;
-    // Show a fallback message if the item has no description.
+
     itemDescription.textContent =
         itemDescriptions[itemName] || "Kuvausta ei ole saatavilla.";
 }
 
-// Enables item use only while the selected item is still in the inventory.
 function updateUseButton() {
-    // Check whether the selected item is still in the inventory.
     const itemIsOwned = currentInventory.includes(selectedItemName);
+
     useItemButton.disabled = !itemIsOwned;
     useItemButton.textContent = itemIsOwned ? "Käytä esinettä" : "Ei inventaariossa";
 }
 
-// Open the selected item's detail card.
 function openItem(itemName) {
     selectedItemName = itemName;
     inventoryBox.classList.add("hidden");
+
     getItemDescription(itemName);
 
-    // An empty URL means the item has no image configured yet.
     const imageUrl = itemImageUrls[itemName];
+
     itemImage.alt = itemName;
     itemImage.hidden = !imageUrl;
+
     if (imageUrl) {
         itemImage.src = imageUrl;
     } else {
@@ -209,15 +207,13 @@ function openItem(itemName) {
     }
 
     updateUseButton();
+
     narrative.classList.add("hidden");
     itemModal.classList.remove("hidden");
 }
 
-
 // LOCATION DISPLAY
-// Match the current location to its CSS background class.
 
-// Map each location name to its corresponding CSS class.
 const backgrounds = {
     "koti": "bg-koti",
     "metsä": "bg-metsa",
@@ -234,13 +230,10 @@ const backgrounds = {
 function changeLocationBackground(location) {
     const game = document.getElementById("game");
 
-    // Normalize the location name so it matches the object key.
     const currentLocation = location.trim().toLowerCase();
 
-    // Remove old location backgrounds before applying the new one.
     game.classList.remove(...Object.values(backgrounds));
 
-    // Find and apply the CSS class for the current location.
     const backgroundClass = backgrounds[currentLocation];
 
     if (backgroundClass) {
@@ -250,23 +243,20 @@ function changeLocationBackground(location) {
     }
 }
 
-
 // MENU AND NAVIGATION HANDLERS
-// Handle clicks on the menu, instructions, exit, and map controls.
 
-menuButton.addEventListener("click", () => { // Toggle menu visibility
+menuButton.addEventListener("click", () => {
     menuList.classList.toggle("hidden");
     inventoryBox.classList.add("hidden");
 });
 
-inventoryButton.addEventListener("click", () => { // Toggle inventory visibility
+inventoryButton.addEventListener("click", () => {
     inventoryBox.classList.toggle("hidden");
     menuList.classList.add("hidden");
 });
 
-// Close the dropdowns when the user clicks outside them.
+// Close dropdowns when clicking outside them.
 document.addEventListener("click", (event) => {
-    // Keep the menu open only when the click happened inside it.
     if (!event.target.closest(".menu")) {
         menuList.classList.add("hidden");
     }
@@ -276,68 +266,70 @@ document.addEventListener("click", (event) => {
     }
 });
 
-continueButton.addEventListener("click", () => { // Hide menu and continue game
+continueButton.addEventListener("click", () => {
     menuList.classList.add("hidden");
 });
 
-instructionsButton.addEventListener("click", () => { // Show instructions overlay
+instructionsButton.addEventListener("click", () => {
     menuList.classList.add("hidden");
     inventoryBox.classList.add("hidden");
     instructionsOverlay.classList.remove("hidden");
 });
 
-closeInstructionsButton.addEventListener("click", () => { // Hide instructions overlay
+closeInstructionsButton.addEventListener("click", () => {
     instructionsOverlay.classList.add("hidden");
 });
 
-exitButton.addEventListener("click", () => { // Show exit confirmation overlay
+exitButton.addEventListener("click", () => {
     menuList.classList.add("hidden");
     exitConfirmation.classList.remove("hidden");
 });
 
 confirmExitButton.addEventListener("click", () => {
-    window.location.href = "../Login_menu/Login.html"; // Navigate to the login page
+    window.location.href = "../Login_menu/Login.html";
 });
 
-cancelExitButton.addEventListener("click", () => { // Hide exit confirmation overlay
+cancelExitButton.addEventListener("click", () => {
     exitConfirmation.classList.add("hidden");
 });
 
-mapButton.addEventListener("click", () => {  // Navigate to the map page
+mapButton.addEventListener("click", () => {
     exitConfirmation.classList.add("hidden");
     window.location.href = "/Map";
 });
 
-// ITEM CARD AND USE HANDLERS
-// Close the item card or send an item-use request to Flask.
+// END GAME MENU BUTTON
+// Open the End Game Menu when the player clicks the button.
 
-// Closes the item card and returns to the main narrative.
+endGameButton.addEventListener("click", () => {
+    window.location.href = "/end-game";
+});
+
+// ITEM CARD AND USE HANDLERS
+
 closeModalButton.addEventListener("click", () => {
     itemModal.classList.add("hidden");
     narrative.classList.remove("hidden");
 });
 
-// Sends the selected item to the server and displays its response.
 useItemButton.addEventListener("click", async () => {
-    // Stop if no item is selected or it is no longer in the inventory.
     if (!selectedItemName || !currentInventory.includes(selectedItemName)) return;
 
     const itemName = selectedItemName;
     useItemButton.disabled = true;
 
     try {
-        // Encode the item name so it can safely be used in the URL.
         const data = await requestGameData(
             `/use/${encodeURIComponent(itemName)}`
         );
-        // Use the returned messages, or an empty array if none were provided.
+
         const messages = Array.isArray(data.messages) ? data.messages : [];
+
         updateGameState(data);
         narrativeText.textContent = messages.join(" ");
     } catch (error) {
         console.error("Item use error:", error);
         narrativeText.textContent = error.message;
-    // Always restore the interface, whether the request succeeds or fails.
     } finally {
         itemModal.classList.add("hidden");
         narrative.classList.remove("hidden");
@@ -345,18 +337,14 @@ useItemButton.addEventListener("click", async () => {
     }
 });
 
-
 // SEARCH BAR
-// Helpers for the search request and its progress animation.
 
-// Start the progress animation and remember when it began.
 function startSearchProgress(totalSearchTime) {
     const searchStartedAt = Date.now();
 
-    // Update the progress bar every 50 milliseconds.
     const searchInterval = setInterval(() => {
         const elapsedTime = Date.now() - searchStartedAt;
-        // Keep the animation at 99% until the search has actually finished.
+
         const percentage = Math.min(
             Math.floor((elapsedTime / totalSearchTime) * 100),
             99
@@ -369,9 +357,7 @@ function startSearchProgress(totalSearchTime) {
     return { searchStartedAt, searchInterval };
 }
 
-// Keep the progress bar visible for the planned minimum search time.
 async function waitForSearchDuration(searchStartedAt, totalSearchTime) {
-    // Calculate how much of the planned search time is left.
     const remainingTime =
         totalSearchTime - (Date.now() - searchStartedAt);
 
@@ -380,9 +366,7 @@ async function waitForSearchDuration(searchStartedAt, totalSearchTime) {
     }
 }
 
-// Stop the timer, complete the bar, and hide it.
 async function finishSearchProgress(searchInterval) {
-    // Stop the repeating progress updates.
     clearInterval(searchInterval);
 
     progressFill.style.width = "100%";
@@ -395,7 +379,6 @@ async function finishSearchProgress(searchInterval) {
 
 // Request a search from Flask and display the result.
 searchButton.addEventListener("click", async () => {
-    // Prevent another search from starting while one is already running.
     if (!progress.classList.contains("hidden")) return;
 
     progress.classList.remove("hidden");
@@ -404,7 +387,6 @@ searchButton.addEventListener("click", async () => {
     progressFill.style.width = "0%";
     progressNumbers[0].textContent = "0%";
 
-    // The animation lasts at least 2.55 seconds, plus up to 2.45 random seconds.
     const minimumSearchTime = 2550;
     const randomExtraTime = Math.floor(Math.random() * 2450);
     const totalSearchTime = minimumSearchTime + randomExtraTime;
@@ -413,12 +395,10 @@ searchButton.addEventListener("click", async () => {
         startSearchProgress(totalSearchTime);
 
     try {
-        // Ask Flask to perform the search and wait for its response.
         const data = await requestGameData("/search");
 
         await waitForSearchDuration(searchStartedAt, totalSearchTime);
 
-        // The ternary operator uses the messages array, or [] if it isn't an array.
         const messages = Array.isArray(data.messages) ? data.messages : [];
 
         updateGameState(data);
@@ -432,14 +412,11 @@ searchButton.addEventListener("click", async () => {
     }
 });
 
-
 // PAGE LIFECYCLE: GAME STATE REFRESH
-// Refresh the game state when the page is opened or restored.
 
-// When returning to this page, hide the exit dialog and check whether state needs refreshing.
 window.addEventListener("pageshow", (event) => {
     exitConfirmation.classList.add("hidden");
-    // persisted is true when the browser restores this page from its back/forward cache.
+
     if (event.persisted) {
         loadGameState();
     }
