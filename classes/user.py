@@ -125,7 +125,6 @@ class User:
                 return messages
             
             item.usedIn.append(self.location)
-            messages.append(f"Käytetään: {item.name}...")
             messages.append(item.usedText)
             if item.isSingleUse:
                 self.inventory.remove(item)
