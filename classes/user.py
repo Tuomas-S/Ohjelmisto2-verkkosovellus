@@ -44,6 +44,7 @@ class User:
         for itemData in data["items"]:
             item = itemLookup[itemData["name"]]
             item.name = itemData["name"]
+            item.description = itemData.get("description", item.description)
             item.foundText = itemData["foundText"]
             item.usedText = itemData["usedText"]
             item.itemNotUsed = itemData["itemNotUsed"]
