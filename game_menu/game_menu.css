@@ -1,0 +1,61 @@
+/* LOCATION BACKGROUNDS */
+
+/* Koti */
+#game.bg-koti {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Metsä */
+#game.bg-metsa {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Kellari */
+#game.bg-kellari {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Keskusta */
+#game.bg-keskusta {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Varasto */
+#game.bg-varasto {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Vaja */
+#game.bg-vaja {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Kauppa */
+#game.bg-kauppa {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Raunio */
+#game.bg-raunio {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Pelto */
+#game.bg-pelto {
+  background-image:
+    url("/Pictures/");
+}
+
+/* Kuja */
+#game.bg-kuja {
+  background-image:
+    url("/Pictures/");
+}

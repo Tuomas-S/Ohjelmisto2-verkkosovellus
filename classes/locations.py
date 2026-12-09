@@ -38,7 +38,7 @@ koti = Location(
     searchText = "Kotisi näyttää ihanan tunnelmalliselta. Tahtoisit mennä takaisin nukkumaan, mutta sinulla riittää vielä tekemistä.",
     isLocked = False,
     lockedText = "Rahoja etsiessä työnsit vahingossa kellarin oven kiinni ja lukitsit sen. Olet jumissa...",
-    hasItem = [kartta, rakennuslupa],
+    hasItem = [rakennuslupa],
     acceptsItem = [kirjat],
     connections = []
 )
@@ -96,7 +96,7 @@ raunio = Location(
 varasto = Location(
     name = "Varasto",
     searchText = "Laitat varaston valot päälle. Tomua kaikkialla. Et välttämättä halua lorvailla täällä turhan kauaa ellet halua tuberkuloosia.",
-    isLocked = True,
+    isLocked = False,
     lockedText = "Rakennuksen ovi on lukossa. Anna 5-numeroinen koodi päästäksesi sisään:",
     hasItem = [kirjat],
     acceptsItem = [],
@@ -117,7 +117,7 @@ vaja = Location(
     name = "Vaja",
     searchText = "Haistat jotain mätääntynyttä. Et muista milloin viimeksi olisit käynyt täällä.",
     isLocked = True,
-    lockedText = "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu, mutta avaimen pitäisi löytyä kotoasi.",
+    lockedText = "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu.",
     hasItem = [kärryt, harava],
     acceptsItem = [],
     connections = []
@@ -125,10 +125,10 @@ vaja = Location(
 
 # Sijaintien väliset yhteydet
 keskusta.connections.extend([koti, metsä, kauppa, kuja])
-koti.connections.extend([keskusta, metsä])
+koti.connections.extend([keskusta, metsä, kellari])
 kellari.connections.extend([koti])
 kuja.connections.extend([keskusta, varasto])
-metsä.connections.extend([koti, keskusta, pelto, raunio])
+metsä.connections.extend([koti, keskusta, pelto, raunio, vaja])
 kauppa.connections.extend([keskusta])
 raunio.connections.extend([metsä, pelto])
 varasto.connections.extend([kuja])
