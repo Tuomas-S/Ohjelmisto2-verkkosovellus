@@ -1,11 +1,12 @@
+
 <!doctype html>
 <html lang="fi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Menu</title>
-    <link rel="stylesheet" href="game_menu.css" />
-    <script src="game_menu.js" defer></script>
+    <link rel="stylesheet" href="Game_menu.css" />
+    <script src="Game_menu.js" defer></script>
   </head>
 
   <body>
@@ -38,64 +39,11 @@
         </div>
       </header>
 
-      <!-- Location screens -->
-      <section class="location" id="forest" hidden>
-        <h2>Metsä</h2>
-      </section>
-
-      <section class="location" id="house">
-        <h2>Koti</h2>
-      </section>
-
-      <section class="location" id="cellar" hidden>
-        <h2>Kellari</h2>
-      </section>
-
-      <section class="location" id="city" hidden>
-        <h2>Keskusta</h2>
-      </section>
-
-      <section class="location" id="storage" hidden>
-        <h2>Varasto</h2>
-      </section>
-
-      <section class="location" id="shed" hidden>
-        <h2>Vaja</h2>
-      </section>
-
-      <section class="location" id="store" hidden>
-        <h2>Kauppa</h2>
-      </section>
-
-      <section class="location" id="ruins" hidden>
-        <h2>Raunio</h2>
-      </section>
-
-      <section class="location" id="field" hidden>
-        <h2>Pelto</h2>
-      </section>
-
-      <section class="location" id="alley" hidden>
-        <h2>Kuja</h2>
-      </section>
-
-      <!-- Center item detail -->
-      <section class="modal hidden" id="item-modal">
-        <article class="panel item-card">
-          <figure class="item-media"> <img id="item-image"/> </figure>
-          <h3 id="item-name">Esineen nimi</h3>
-          <p id="item-description">Esineen kuvaus tulee tähän...</p>
-          <button class="card-button secondary" id="close-modal-button">Sulje </button>
-          <button class="card-button primary" id="use-item-button"> Käytä esinettä </button>
-        </article>
-      </section>
-
       <!-- Center main box -->
       <section class="center panel">
         <!-- Top mission bar -->
         <div class="mission">
           <div class="mission-title">Tehtävä:</div>
-
           <span id="mission-text"> Pakkaa tavarasi mukaan </span>
         </div>
 
@@ -108,7 +56,30 @@
             </span>
           </div>
 
-            <!-- Exit confirmation -->
+          <!-- Item details replace the narrative while open -->
+          <section class="item-panel hidden" id="item-modal">
+            <article class="panel item-card">
+              <figure class="item-media">
+                <img id="item-image" alt="" hidden />
+              </figure>
+
+              <div class="item-details">
+                <h3 id="item-name">Esineen nimi</h3>
+                <p id="item-description">Esineen kuvaus tulee tähän...</p>
+              </div>
+
+              <div class="item-actions">
+                <button class="card-button primary" id="use-item-button">
+                  Käytä esinettä
+                </button>
+                <button class="card-button secondary" id="close-modal-button">
+                  Sulje
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- Exit confirmation -->
           <div class="exit-confirmation hidden" id="exit-confirmation">
             <p>Haluatko varmasti poistua pelistä?</p>
 
@@ -118,7 +89,7 @@
             </div>
           </div>
 
-              <!-- Search bar 0-100%-->
+          <!-- Search bar 0-100% -->
           <div class="progress hidden" id="progress">
             <span class="progress-number">0%</span>
             <div class="progress-track">
@@ -135,6 +106,13 @@
             Tutki aluetta
           </button>
 
+          <!-- This button appears only when the game is completed -->
+          <div class="endgame">
+            <button class="end-game-button hidden" id="end-game-button">
+              Pelin lopetus
+            </button>
+          </div>
+
           <div class="map">
             <button class="map-button" id="map-button">Avaa kartta</button>
 
@@ -144,39 +122,39 @@
             </div>
           </div>
         </div>
-          <!-- Instructions -->
+
+        <!-- Instructions -->
         <section class="instructions-overlay hidden" id="instructions-overlay">
           <button class="close-instructions" id="close-instructions">
-            &times; <!-- X mark -->
+            &times;
           </button>
 
           <h2>Ohjeet</h2>
           <div class="instructions-content">
             <p>Tervetuloa peliin!</p>
-              <p>
-                Pelin tavoitteena on rakentaa koulu. Voit tutkia eri alueita,
-                vaihtaa sijaintia, avata inventaarion ja käyttää sieltä
-                esineitä. Kaikkia esineitä ei voi aina käyttää eikä kaikkiin
-                sijainteihin pääse. Peli kuitenkin kertoo jos näin on.
-              </p>
-              <p>
-                Voit valita eri toimintoja kirjoittamalla niitä vastaavat
-                numerot. Valikossa saattaa myös olla kerrottu mitä pelaajan
-                tulee tehdä edetäkseen. Voit kirjoittaa inventaariossa esineen
-                nimen käyttääksesi sen. Paikkaa vaihtaessa sinun tulee
-                kirjoittaa sijainnin nimi, johon haluat siirtyä.
-              </p>
-              <p>
-                Pääset teksteissä eteenpäin painamalla enteriä näppäimistössäsi.
-                Osassa valikoista lukee "[enter] = takaisin", jolloin pääset
-                edelliseen valikkoon painamalla kyseistä näppäintä.
-              </p>
-              <p>
-                Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
-                kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
-                mihin jäit valitsemalla "Jatka peliä".
-              </p>
-            </div>
+            <p>
+              Pelin tavoitteena on rakentaa koulu. Voit tutkia eri alueita,
+              vaihtaa sijaintia, avata inventaarion ja käyttää sieltä
+              esineitä. Kaikkia esineitä ei voi aina käyttää eikä kaikkiin
+              sijainteihin pääse. Peli kuitenkin kertoo jos näin on.
+            </p>
+            <p>
+              Voit valita eri toimintoja kirjoittamalla niitä vastaavat
+              numerot. Valikossa saattaa myös olla kerrottu mitä pelaajan
+              tulee tehdä edetäkseen. Voit kirjoittaa inventaariossa esineen
+              nimen käyttääksesi sen. Paikkaa vaihtaessa sinun tulee
+              kirjoittaa sijainnin nimi, johon haluat siirtyä.
+            </p>
+            <p>
+              Pääset teksteissä eteenpäin painamalla enteriä näppäimistössäsi.
+              Osassa valikoista lukee "[enter] = takaisin", jolloin pääset
+              edelliseen valikkoon painamalla kyseistä näppäintä.
+            </p>
+            <p>
+              Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
+              kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
+              mihin jäit valitsemalla "Jatka".
+            </p>
           </div>
         </section>
       </section>

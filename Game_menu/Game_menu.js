@@ -65,17 +65,17 @@ const locationDescriptions = {
 };
 
 const itemImageUrls = {
-    "Kärryt": "/Pictures/KÄRRYT.jpeg",
-    "Kirjat": "/Pictures/KIRJAT.jpeg",
-    "Työkalut": "/Pictures/TYÖKALUT.jpeg",
-    "Rakennuslupa": "/Pictures/RAKENNUSLUPA.jpeg",
-    "Sorkkarauta": "/Pictures/SORKKARAUTA.jpeg",
-    "Avain": "/Pictures/AVAIN.jpeg",
-    "Harava": "/Pictures/HARAVA.jpeg",
-    "Rahaa": "/Pictures/RAHAA.jpeg",
-    "Materiaalit": "/Pictures/MATERIAALIT.jpeg",
-    "Romua": "/Pictures/ROMUA.jpeg",
-    "Yöpuku": "/Pictures/YÖPUKU.jpeg"
+    "Kärryt": "/Pictures/KÄRRYT.png",
+    "Kirjat": "/Pictures/KIRJAT.png",
+    "Työkalut": "/Pictures/TYÖKALUT.png",
+    "Rakennuslupa": "/Pictures/RAKENNUSLUPA.png",
+    "Sorkkarauta": "/Pictures/SORKKARAUTA.png",
+    "Avain": "/Pictures/AVAIN.png",
+    "Harava": "/Pictures/HARAVA.png",
+    "Rahaa": "/Pictures/RAHAA.png",
+    "Materiaalit": "/Pictures/MATERIAALIT.png",
+    "Romua": "/Pictures/ROMUA.png",
+    "Yöpuku": "/Pictures/YÖPUKU.png"
 };
 
 // API AND GAME STATE
