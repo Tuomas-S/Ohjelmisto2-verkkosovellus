@@ -19,6 +19,7 @@ class Item:
             "usedIn": [location.name for location in self.usedIn] if self.usedIn else []
         }
 
+<<<<<<< HEAD
 
 # kartta = Item(
 #     name = "Kartta",
@@ -38,6 +39,8 @@ class Item:
 #                "  ╚═════════─────════════────────────────────────╯\n"
 #     )
 
+=======
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 kärryt = Item(
     name = "Kärryt",
     foundText = "Löysit kottikärryt. Niillä saat kannettua raskaat tavarat paikasta toiseen.",

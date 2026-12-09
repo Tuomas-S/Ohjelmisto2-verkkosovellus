@@ -21,10 +21,22 @@
             "foundText": "Löysit sattumalta myös ikivanhan työkalulaatikkosi. Nappaat mukaasi sahan, vasaran, poran, sekä ruuvimeisselin. Nyt on aika palata takaisin kauppaan.",
             "usedText": "Tätä esinettä ei voi käyttää, ainoastaan tutkia",
             "itemNotUsed": "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen.",
+<<<<<<< HEAD
+=======
             "isSingleUse": true,
             "usedIn": []
         },
         {
+            "name": "Rakennuslupa",
+            "foundText": "Otat mukaan rakennusluvan. Voit nyt lähteä seikkailemaan ympäri kaupunkia. Valitse rakennuspaikka käyttämällä rakennuslupa inventaariostasi.",
+            "usedText": "Pääset vihdoin aloittamaan rakennusprojektisi. Sinulta puuttuu kuitenkin vielä työkalut sekä rakennusmateriaalit.",
+            "itemNotUsed": "Et voi rakentaa tähän. Keskustasta ja pellolta pitäisi löytyä rakennusalueita.",
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
+            "isSingleUse": true,
+            "usedIn": []
+        },
+        {
+<<<<<<< HEAD
             "name": "Rakennuslupa",
             "foundText": "Otat mukaan rakennusluvan. Voit nyt lähteä seikkailemaan ympäri kaupunkia. Valitse rakennuspaikka käyttämällä rakennuslupa inventaariostasi.",
             "usedText": "Pääset vihdoin aloittamaan rakennusprojektisi. Sinulta puuttuu kuitenkin vielä työkalut sekä rakennusmateriaalit.",
@@ -35,6 +47,8 @@
             ]
         },
         {
+=======
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "name": "Sorkkarauta",
             "foundText": "Paniikki meinaa iskeä, kunnes havaitset huoneen nurkassa olevan sorkkaraudan. Ehkä saat oven tiirikoitua auki.",
             "usedText": "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle.",
@@ -96,9 +110,15 @@
     "locations": [
         {
             "name": "Keskusta",
+<<<<<<< HEAD
             "searchText": "Rakennustyömaasi kohoaa uljaasti kaupungin ytimessä. Tästä tulee vielä hieno koulu.",
             "isLocked": true,
             "lockedText": "Ennen kuin ehdit poistua kaupasta, myyjä nappaa sinua olkapäästä kiinni ja syyttää sinua varastamisesta. Senkin lurjus!",
+=======
+            "searchText": "Tunnet raikkaan ilman keuhkoissasi ja nenääsi tunkeutuu ihana luonnon tuoksu. Ehkä joku päivä voisit tulla tänne telttaretkelle.",
+            "isLocked": true,
+            "lockedText": "Pakkaa tavarasi mukaan ennen keskustaan suuntaamista.",
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "hasItem": [],
             "acceptsItem": [
                 "Rakennuslupa",
@@ -118,7 +138,13 @@
             "searchText": "Kotisi näyttää ihanan tunnelmalliselta. Tahtoisit mennä takaisin nukkumaan, mutta sinulla riittää vielä tekemistä.",
             "isLocked": false,
             "lockedText": "Rahoja etsiessä työnsit vahingossa kellarin oven kiinni ja lukitsit sen. Olet jumissa...",
+<<<<<<< HEAD
             "hasItem": [],
+=======
+            "hasItem": [
+                "Rakennuslupa"
+            ],
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "acceptsItem": [
                 "Kirjat"
             ],
@@ -131,8 +157,13 @@
         {
             "name": "Kellari",
             "searchText": "Rähjäinen hämärä kellarisi haisee tunkkaiselta. Toivottavasti ei ole mitään homeongelmia tai muuten voi tulla kalliiksi.",
+<<<<<<< HEAD
             "isLocked": true,
             "lockedText": "Huhhuh. Tonne ei kannata enää mennä.",
+=======
+            "isLocked": false,
+            "lockedText": "Ei kannata mennä tonne kellariin enää. Kohta käy vielä huonommin.",
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "hasItem": [],
             "acceptsItem": [
                 "Sorkkarauta"
@@ -156,8 +187,13 @@
         {
             "name": "Metsä",
             "searchText": "Tunnet raikkaan ilman keuhkoissasi ja nenääsi tunkeutuu ihana luonnon tuoksu. Ehkä joku päivä voisit tulla tänne telttaretkelle.",
+<<<<<<< HEAD
             "isLocked": false,
             "lockedText": "Pakkaa tavarasi mukaan ennen metsään suuntaamista. Tutki aluetta kunnes inventaariostasi löytyy sekä kartta että rakennuslupa.",
+=======
+            "isLocked": true,
+            "lockedText": "Pakkaa tavarasi mukaan ennen metsään suuntaamista.",
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "hasItem": [],
             "acceptsItem": [
                 "Avain"
@@ -166,7 +202,8 @@
                 "Koti",
                 "Keskusta",
                 "Pelto",
-                "Raunio"
+                "Raunio",
+                "Vaja"
             ]
         },
         {
@@ -197,7 +234,11 @@
         {
             "name": "Varasto",
             "searchText": "Laitat varaston valot päälle. Tomua kaikkialla. Et välttämättä halua lorvailla täällä turhan kauaa ellet halua tuberkuloosia.",
+<<<<<<< HEAD
             "isLocked": true,
+=======
+            "isLocked": false,
+>>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
             "lockedText": "Rakennuksen ovi on lukossa. Anna 5-numeroinen koodi päästäksesi sisään:",
             "hasItem": [
                 "Kirjat"
@@ -226,7 +267,7 @@
             "name": "Vaja",
             "searchText": "Haistat jotain mätääntynyttä. Et muista milloin viimeksi olisit käynyt täällä.",
             "isLocked": true,
-            "lockedText": "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu, mutta avaimen pitäisi löytyä kotoasi.",
+            "lockedText": "Tirkistelet lautojen välistä vajan sisään. Näet kottikärryt sekä haravan. Ovi on lukittu.",
             "hasItem": [
                 "Kärryt",
                 "Harava"

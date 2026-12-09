@@ -1,6 +1,0 @@
-instructions
-the menu should be transparent but little bit 
-the menu should be dark green color tho 
-and buttons or text white
-dark green background
-
