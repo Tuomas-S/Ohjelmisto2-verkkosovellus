@@ -5,14 +5,14 @@
 #game.bg-koti {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/KOTI.jpg");
+    url("/Pictures/KOTI.png");
 }
 
 /* Metsä */
 #game.bg-metsa {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/METSÄ.jpg");
+    url("/Pictures/METSÄ.png");
 }
 
 /* Kellari */
@@ -26,14 +26,14 @@
 #game.bg-keskusta {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/KESKUSTA.jpg");
+    url("/Pictures/KESKUSTA.png");
 }
 
 /* Varasto */
 #game.bg-varasto {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/VARASTO.jpeg");
+    url("/Pictures/VARASTO.png");
 }
 
 /* Vaja */
@@ -47,28 +47,28 @@
 #game.bg-kauppa {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/KAUPPA.jpg");
+    url("/Pictures/KAUPPA.png");
 }
 
 /* Raunio */
 #game.bg-raunio {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/RAUNIO.jpg");
+    url("/Pictures/RAUNIO.png");
 }
 
 /* Pelto */
 #game.bg-pelto {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/PELTO.jpg");
+    url("/Pictures/PELTO.png");
 }
 
 /* Kuja */
 #game.bg-kuja {
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.45), rgba(5, 15, 12, 0.65)),
-    url("/Pictures/KUJA.jpeg");
+    url("/Pictures/KUJA.png");
 }
 
 /* TOP BAR: MENU AND INVENTORY */
