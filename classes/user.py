@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 from classes.items import *
 from classes.locations import *
@@ -91,15 +90,16 @@ class User:
     # Pelaajan liikkuminen
     def move(self, location):
         messages = []
+        route = [self.location.name]
         path = self.find_path(location)
         for step in path:
-            messages.append(f"Siirrytään: {step.name}...")
             if step.isLocked:
                 messages.append(step.lockedText)
                 break
+            route.append(step.name)
             self.location = step
 
-        return messages
+        return messages, route
 
 
     # Sijainnin tutkiminen
@@ -126,7 +126,6 @@ class User:
                 return messages
             
             item.usedIn.append(self.location)
-            messages.append(f"Käytetään: {item.name}...")
             messages.append(item.usedText)
             if item.isSingleUse:
                 self.inventory.remove(item)
