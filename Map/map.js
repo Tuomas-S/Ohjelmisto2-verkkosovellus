@@ -358,7 +358,7 @@ function getPointsFromSteps(steps) {
   }
   return combined;
 }
-function changePointsStyle(array, delay = 400, lag = 120) {
+function changePointsStyle(array, delay = 200, lag = 120) {
   console.log("debug array:", { currentlocation, array });
   if (!Array.isArray(array)) return;
   changcharacter(true);
@@ -420,7 +420,7 @@ async function getDestination(event) {
   const routstep = Array.isArray(data1.route) ? data1.route : [];
   const allpoint = getPointsFromSteps(routstep);
   if (Array.isArray(allpoint) && allpoint.length > 0) {
-    changePointsStyle(allpoint, 400);
+    changePointsStyle(allpoint, 200);
   } else {
     SetCharacterCoordinate(currentlocation);
     showCurrentLocationVisual(currentlocation);
