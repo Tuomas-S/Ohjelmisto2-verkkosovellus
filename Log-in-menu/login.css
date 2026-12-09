@@ -1,0 +1,270 @@
+/* RESET AND BASE (same as the game page) */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* same space around the box as the game page */
+  padding: 110px 25px 45px;
+
+  /* schoolyard photo with the same dark overlay as the game page */
+  background-color: #1f4a3a;
+  background-image:
+    linear-gradient(rgba(5, 15, 12, 0.55), rgba(5, 15, 12, 0.65)),
+    url("schoolyard.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* BUTTONS (same look as the game page buttons) */
+
+button {
+  font-family: inherit;
+  color: white;
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  padding: 13px 22px;
+  font-size: 14px;
+  border-radius: 9px;
+
+  background: rgba(100, 145, 85, 0.55);
+  border: 1px solid rgb(197, 197, 16);
+  backdrop-filter: blur(8px);
+}
+
+button:hover {
+  background: rgba(125, 175, 105, 0.8);
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+/* BOXES (same as the game page panel) */
+
+.menu {
+  width: 90%;
+  max-width: 500px;
+  padding: 38px;
+  text-align: center;
+
+  background: rgba(12, 27, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* MAIN MENU BOX */
+
+#start-menu {
+  width: min(1180px, 94%);
+  max-width: none;
+  height: 500px;
+
+  padding: 38px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Game name with a short line under it */
+#start-menu h1 {
+  font-size: 56px;
+  letter-spacing: 2px;
+}
+
+#start-menu h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 18px auto 0;
+  background: #b9d99b;
+  border-radius: 2px;
+}
+
+/* "TEKIJÄT" as a small label */
+#start-menu h2 {
+  margin-bottom: 16px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #b9d99b;
+}
+
+/* Names as small boxes in a row (mission bar style) */
+ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+li {
+  padding: 9px 18px;
+  font-size: 17px;
+
+  background: rgba(105, 135, 85, 0.16);
+  border: 1px solid rgba(170, 205, 140, 0.35);
+  border-radius: 20px;
+}
+
+/* MAIN MENU BUTTONS */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.buttons button {
+  min-width: 160px;
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+/* Uusi peli = primary, Avaa ohjeet = secondary (like the game page) */
+#new-game {
+  background: rgba(100, 145, 85, 0.7);
+}
+
+#open-instructions {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#new-game:hover,
+#open-instructions:hover {
+  background: rgba(125, 175, 105, 0.8);
+}
+
+/* POP-UPS: NAME + AGE AND OHJEET (like the game page instructions) */
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 420px;
+
+  background: rgba(12, 27, 21, 0.97);
+  /* first shadow darkens the page behind the pop-up */
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55), 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.popup h2 {
+  margin-bottom: 20px;
+  color: #b9d99b;
+  font-size: 25px;
+}
+
+.popup p {
+  line-height: 1.8;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Hidden until JavaScript shows it (same as the game page) */
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/* NAME + AGE FIELDS */
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+label {
+  font-size: 13px;
+  color: #b4d69b;
+}
+
+input {
+  padding: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: white;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+input:focus {
+  outline: none;
+  border-color: rgb(197, 197, 16);
+}
+
+/* Start game fills the pop-up width */
+#start-game {
+  width: 100%;
+  font-size: 16px;
+  background: rgba(100, 145, 85, 0.7);
+}
+
+/* ✕ ON OHJEET (same as the game page close button) */
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+
+  font-size: 18px;
+  line-height: 1;
+}
+
+.close:hover {
+  background: rgba(160, 55, 55, 0.75);
+  transform: scale(1.05);
+}
+
+/* SHORT SCREENS (same as the game page) */
+
+@media (max-height: 650px) {
+  body {
+    padding-top: 85px;
+    padding-bottom: 25px;
+  }
+
+  #start-menu {
+    min-height: min(600px, calc(100vh - 110px));
+    gap: 20px;
+  }
+}

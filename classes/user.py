@@ -5,6 +5,7 @@ from pathlib import Path
 from classes.items import *
 from classes.locations import *
 from misc.text_format import *
+from collections import deque
 
 class User:
     def __init__(self, name, age, location, status, inventory):
@@ -48,10 +49,9 @@ class User:
             item.name = itemData["name"]
             item.foundText = itemData["foundText"]
             item.usedText = itemData["usedText"]
-            if isinstance(item, Functional):
-                item.itemNotUsed = itemData["itemNotUsed"]
-                item.isSingleUse = itemData["isSingleUse"]
-                item.usedIn = [locationLookup[locationName] for locationName in itemData["usedIn"]]
+            item.itemNotUsed = itemData["itemNotUsed"]
+            item.isSingleUse = itemData["isSingleUse"]
+            item.usedIn = [locationLookup[locationName] for locationName in itemData["usedIn"]]
 
         # Ladataan sijainnit
         for locationData in data["locations"]:
@@ -60,7 +60,6 @@ class User:
             location.searchText = locationData["searchText"]
             location.isLocked = locationData["isLocked"]
             location.lockedText = locationData["lockedText"]
-            location.isLocked = locationData["isLocked"]
             location.hasItem = [itemLookup[itemName] for itemName in locationData["hasItem"]]
             location.acceptsItem = [itemLookup[itemName] for itemName in locationData["acceptsItem"]]
             location.connections = [locationLookup[locationName] for locationName in locationData["connections"]]
@@ -115,35 +114,55 @@ class User:
 
 
     # Pelaajan liikkuminen
+    def find_path(self, target):
+        queue = deque([(self.location, [self.location])])
+        visited = {self.location}
+
+        while queue:
+            current, path = queue.popleft()
+            if current == target:
+                return path[1:]
+
+            for neighbor in current.connections:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append((neighbor, path + [neighbor]))
+        return None
+
     def move(self):
         clear_shell()
-        print("╭─────────────────────────────────────────────╮ \n"
-              "│ Voit siirtyä seuraaviin paikkoihin:         │")
-        for location in self.location.connections:
-            print(f"│ » {location.name:<42}│")
-        choice = input("╰─────────────────────────────────────────────╯ \n\n"
-                       "  Liiku paikkaan kirjoittamalla sen nimi. \n"
-                       "  [enter] = takaisin \n\n"
+        choice = input("  ╭───────────────═══════════════════───────═════╗\n"
+                       "  │                                         ^    ║\n"
+                       "  │           皿  ⌂ ⌂                       N    ║\n"
+                       "  ║    ╭╌╌ [ Keskusta ] ══╤═ [ Koti ][ Kellari ] ║\n"
+                       "  ║    ┆        ║ ⌂⌂      │      ┆   ♣Ψ         ─╢\n"
+                       "  │ [ Kuja ]  ⌂ ║         ╰─ [ Metsä ] ╌╌╌╮      │\n"
+                       "  │    ┆        ║    [ Vaja ] ╌╯ │ ⌂      ┆      │\n"
+                       "  ║    ┆    [ Kauppa ]         ♣ │    [ Raunio ] ║\n"
+                       "  ╠═   ┆                         │ Ψ      ┆      ║\n"
+                       "  ║    ╰╌ [ Varasto ] † †    [ Pelto ] ╌╌╌╯      ║\n"
+                       "  ║                    †                 ~~~     │\n"
+                       "  ║                        ▲▲                    │\n"
+                       "  ╚═════════─────════════────────────────────────╯\n\n"
+                       "  Liiku kirjoittamalla sijainnin nimi.\n"
+                       "  [enter] = takaisin\n\n"
                        "  Valitse toiminto: ")
-        
-        if choice != "":
-            for location in self.location.connections:
-                if choice.lower() == location.name.lower():
-                    if location.isLocked:
-                        code = input(f"{fancyLine}{divide(location.lockedText)} ")
-                        if self.location == kuja and code == "52971" and varasto.isLocked == True:
-                            varasto.isLocked = False
-                            kuja.searchText = "Kujalla on erittäin ahdasta ja likaista. Onneksi et kärsi ahtaan paikan kammosta."
-                            input("\n» Lukko aukeaa. Oletko koskaan miettinyt etsiväksi ryhtymistä?")
-                        break
-                    print("  Siirrytään...")
-                    time.sleep(random.randrange(1, 3))
-                    self.location = location
-                    break
-            else:
-                input(f"{fancyLine}  Sijaintia ei löytynyt.")
-                self.move()
+        if choice == "":
+            return
 
+        target = next((location for location in allLocations if location.name.lower() == choice.lower()), None)
+        if not target:
+            input(f"{fancyLine}  Sijaintia ei löytynyt.")
+            self.move()
+
+        path = self.find_path(target)
+        for step in path:
+            print(f"  Siirrytään: {step.name}...")
+            time.sleep(random.randrange(1, 3))
+            if step.isLocked:
+                input(fancyLine + divide(step.lockedText))
+                break
+            self.location = step
 
     # Sijainnin tutkiminen
     def search(self):
@@ -163,38 +182,23 @@ class User:
     def item_use(self, choice):
         for item in self.inventory:
             if choice.lower() == item.name.lower():
-                if isinstance(item, Functional):
-                    if item in self.location.acceptsItem:
-                        if self.location in item.usedIn:
-                            input(f"{fancyLine}  Olet jo käyttänyt esineen tässä paikassa.")
-                            break
-                        print("  Käytetään esine...")
-                        time.sleep(random.randrange(1, 3))
-                        input(fancyLine + divide(item.usedText))
-                        item.usedIn.append(self.location)
-                        if item.isSingleUse:
-                            self.inventory.remove(item)
+                if item in self.location.acceptsItem:
+                    if self.location in item.usedIn:
+                        input(f"{fancyLine}  Olet jo käyttänyt esineen tässä paikassa.")
                         break
-                    else:
-                        input(fancyLine + divide(item.itemNotUsed))
-                        break
-
-                else:
                     print("  Käytetään esine...")
                     time.sleep(random.randrange(1, 3))
-                    if choice.lower() == "kartta":
-                        clear_shell()
-                        print(f"\n{kartta.usedText}")
-                        print(f"{fancyLine}{divide("Kartta kaikista kaupungin sijainneista. Jotkut sijainnit eivät ole aina saatavilla.")}\n")
-                        input(f"» Nykyinen sijaintisi: {self.location.name}")
-                        break
-                    else:
-                        input(fancyLine + divide(item.usedText))
-                        break
+                    input(fancyLine + divide(item.usedText))
+                    item.usedIn.append(self.location)
+                    if item.isSingleUse:
+                        self.inventory.remove(item)
+                    break
+                else:
+                    input(fancyLine + divide(item.itemNotUsed))
+                    break
         else:
             input(f"{fancyLine}  Esinettä ei löytynyt inventaariostasi.")
             self.inv_show()
-
         
     # Inventaario ja esineen valinta
     def inv_show(self):

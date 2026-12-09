@@ -32,7 +32,7 @@ while True:
         input(divide("Olet muuttanut uuteen kaupunkiin ja huomaat, ettei alueella ole mahdollisuutta minkäänlaiseen koulutukseen. Otat tehtäväksesi rakentaa kaupungin asukkaille laadukkaan koulun."))
         input(f"\n{divide("Ennen lähtöä sinun tulee kerätä tavarasi mukaan. Tarvitset kartan sekä rakennusluvan. Et varmastikaan halua joutua vaikeuksiin virkavallan kanssa. Mitä laadukkaampi koulu, sitä paremmat pisteet. Onnea matkaan!")}")
         clear_shell()
-        while kartta not in player.inventory:
+        while rakennuslupa not in player.inventory:
             player.game_menu(player.status)
         keskusta.isLocked = metsä.isLocked = False
         player.status = "Valitse rakennuspaikka"
@@ -50,8 +50,6 @@ while True:
             pelto.searchText = "Rakennustyömaasi pistää inhottavasti silmään. Ei ehkä mikään kaunein näky, mutta ajatus on nyt tärkein."
             koti.searchText = "Löydät avaimesi lipaston alta, muttet yletä ottamaan sitä. Ehkä kellarista löytyisi jotain kättä pidempää."
             sorkkarauta.foundText = "Kellarin seinustalla nojaava sorkkarauta voisi olla tarpeeksi pitkä avaimen saamiseen."
-            metsä.connections.append(vaja)
-            koti.connections.append(kellari)
             kellari.hasItem.append(sorkkarauta)
             input(f"\n{divide("Ennen kuin pääset rakentamaan pellolle, sinun tulee raivata alue. Kotisi lähellä metsän siimeksessä sijaitsee pieni vaja, jossa on työvälineitä. Muistaisit sen olevan lukossa.")}")
             player.status = "Hanki vajan avain"
@@ -61,7 +59,6 @@ while True:
             player.game_menu(player.status)
             check_environment(player)
         kauppa.isLocked = True
-        koti.connections = [keskusta, metsä, kellari]
         koti.searchText = "Etsit ja etsit rahojasi kaikkialta ilman minkäänlaista tulosta. Muistat, että veit eilen tavaroitasi kellariin. Ehkä rahat löytyisivät sieltä."
         kellari.hasItem.extend([rahaa, työkalut])
         input(fancyLine + divide("Saapuessasi kauppaan muistat, ettet pakannut rahojasi mukaan. Onneksi kotiin ei ole pitkä matka."))
@@ -108,13 +105,13 @@ while True:
         player.status = "Käy kaupassa"
 
     while player.status == "Palaa maan päälle":
-        while player.location != koti:
+        while player.location == kellari:
             player.game_menu(player.status)
             check_environment(player)
             if kellari in sorkkarauta.usedIn:
                 koti.isLocked = False
                 sorkkarauta.usedText = "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle."
-        työkalut.usedText = "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen."
+        työkalut.itemNotUsed = "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen."
         kellari.isLocked = True
         kauppa.hasItem.extend([kärryt, materiaalit])
         player.status = "Osta rakennustarvikkeet"
