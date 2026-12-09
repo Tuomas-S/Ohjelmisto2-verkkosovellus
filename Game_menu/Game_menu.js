@@ -52,16 +52,16 @@ let selectedItemName = null;
 const itemDescriptions = {};
 
 const locationDescriptions = {
-    koti: "Olet kotona. Tutki aluetta löytääksesi tarvittavat varusteet ennen lähtöä.",
+    koti: "Olet kotona. Olet vasta muuttanut, joten huoneet ovat täynnä muuttolaatiokoita.",
     kellari: "Kellarin ilma on pölyinen ja kostea. Tavaroiden seasta saattaa löytyä jotain hyödyllistä.",
     keskusta: "Keskusta kuhisee elämää. Täältä löytyvät kaupat ja reitit kaupungin muihin osiin.",
-    kuja: "Kapea kuja on hiljainen ja roskainen. Sen päässä oleva lukittu portti herättää kysymyksiä.",
-    "metsä": "Metsän puut peittävät taivaan ja polku haarautuu useaan suuntaan. Joku on saattanut jättää tänne tarvikkeita.",
-    kauppa: "Kaupan hyllyillä on rakennustarvikkeita, mutta niiden ostamiseen tarvitaan rahaa.",
+    kuja: "Kapea kuja on hiljainen ja roskainen. Sen päässä oleva ovi herättää kysymyksiä.",
+    metsä: "Metsän puut peittävät taivaan ja polku haarautuu useaan suuntaan. Näet oravan juoksevan ohitsesi.",
+    kauppa: "Olet nyt rautakaupassa. Täältä löytyy kaikki tarvitsemasi välineet.",
     raunio: "Metsän laidalla kohoavat vanhan raunion seinät. Romusta voisi löytyä rakennukseen sopivia materiaaleja.",
     varasto: "Varaston ilma on pölyinen ja hyllyt täynnä tavaraa. Kannattaa katsoa, löytyisikö täältä jotain tarpeellista.",
-    pelto: "Ryteikköinen pelto voisi sopia koulun rakennuspaikaksi, kunhan se saadaan ensin raivattua.",
-    vaja: "Metsän reunassa seisova vaja on ränsistynyt. Sen sisällä näkyy työvälineitä, mutta ovi voi olla lukossa."
+    pelto: "Ryteikköinen pelto voisi sopia koulun rakennuspaikaksi, kunhan se on raivattu.",
+    vaja: "Metsän reunassa seisova vaja on ränsistynyt. Lautojen väleistä näkyy kaikenlaisia työvälineitä."
 };
 
 const itemImageUrls = {
