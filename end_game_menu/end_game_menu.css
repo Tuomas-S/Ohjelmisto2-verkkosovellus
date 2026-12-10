@@ -1,0 +1,154 @@
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BASE PAGE */
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+/* END GAME BACKGROUND */
+
+#end-game {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    /* Background picture with a dark overlay */
+    background:
+        linear-gradient(
+            rgba(5, 15, 12, 0.65),
+            rgba(5, 15, 12, 0.8)
+        ),
+        url("");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* CREDITS PANEL */
+
+.credits-panel {
+    width: min(750px, 100%);
+    padding: 50px 40px;
+
+    text-align: center;
+
+    background: rgba(12, 27, 21, 0.82);
+    border: 1px solid rgb(197, 197, 16);
+    border-radius: 18px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* MAIN TITLE */
+
+.credits-panel h1 {
+    margin-bottom: 15px;
+    color: #b9d99b;
+    font-size: 32px;
+}
+
+/* ENDING TEXT */
+
+.ending-text {
+    margin-bottom: 30px;
+
+    font-size: 17px;
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* GAME REVIEW */
+
+.game-review {
+    width: 100%;
+    margin: 30px auto;
+    padding: 22px;
+
+    text-align: left;
+
+    background: rgba(105, 135, 85, 0.12);
+    border: 1px solid rgba(197, 197, 16, 0.65);
+    border-radius: 12px;
+}
+
+.game-review h2 {
+    margin-bottom: 15px;
+
+    color: #b9d99b;
+    font-size: 20px;
+
+    text-align: center;
+}
+
+#game-review-content {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    line-height: 1.8;
+
+    /* Preserve line breaks in text received from Flask. */
+    white-space: pre-line;
+}
+
+/* SPECIAL THANKS */
+
+.special-thanks h2 {
+    margin: 25px 0 15px;
+
+    color: #b9d99b;
+    font-size: 20px;
+}
+
+.special-thanks p {
+    margin-bottom: 10px;
+
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* LOGIN BUTTON */
+
+#login-button {
+    margin-top: 40px;
+    padding: 13px 25px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: white;
+
+    background: rgba(100, 145, 85, 0.65);
+    border: 1px solid rgb(197, 197, 16);
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#login-button:hover {
+    background: rgba(125, 175, 105, 0.85);
+    transform: translateY(-2px);
+}
+
+#login-button:focus-visible {
+    outline: 3px solid #ffe08a;
+    outline-offset: 3px;
+}
