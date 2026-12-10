@@ -22,7 +22,7 @@ body {
   background-color: #1f4a3a;
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.55), rgba(5, 15, 12, 0.65)),
-    url("schoolyard.jpg");
+    url("../Pictures/SCHOOLYARD.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -77,16 +77,15 @@ button:focus-visible {
 /* MAIN MENU BOX */
 
 #start-menu {
+  position: relative; /* so Ohjeet can cover this box */
   width: min(1180px, 94%);
   max-width: none;
-  height: 500px;
-
-  padding: 38px;
+  min-height: 600px;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 30px;
+  gap: 40px;
 }
 
 /* Game name with a short line under it */
@@ -161,7 +160,40 @@ li {
   background: rgba(125, 175, 105, 0.8);
 }
 
-/* POP-UPS: NAME + AGE AND OHJEET (like the game page instructions) */
+/* OHJEET: covers the main box (like the game page instructions overlay) */
+
+#instructions {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  padding: 45px;
+  text-align: center;
+  overflow-y: auto;
+
+  background: rgba(12, 27, 21, 0.97);
+  border-radius: 18px;
+}
+
+#instructions h2 {
+  margin-bottom: 30px;
+  font-size: 25px;
+  color: #b9d99b;
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+#instructions p {
+  max-width: 750px;
+  margin: 0 auto 15px;
+
+  text-align: left;
+  line-height: 1.8;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* POP-UP: NAME + AGE */
 
 .popup {
   position: fixed;
@@ -179,12 +211,6 @@ li {
   margin-bottom: 20px;
   color: #b9d99b;
   font-size: 25px;
-}
-
-.popup p {
-  line-height: 1.8;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.9);
 }
 
 /* Hidden until JavaScript shows it (same as the game page) */
@@ -231,7 +257,7 @@ input:focus {
   background: rgba(100, 145, 85, 0.7);
 }
 
-/* ✕ ON OHJEET (same as the game page close button) */
+/* ✕ BUTTONS: OHJEET + UUSI PELI (same as the game page close button) */
 
 .close {
   position: absolute;
@@ -253,6 +279,25 @@ input:focus {
 .close:hover {
   background: rgba(160, 55, 55, 0.75);
   transform: scale(1.05);
+}
+
+/* MESSAGE BOX: messages in the middle of the screen */
+
+.message {
+  z-index: 20;
+  max-width: 380px;
+  border-color: rgb(197, 197, 16);
+}
+
+.message p {
+  margin-bottom: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+#message-ok {
+  min-width: 120px;
+  background: rgba(100, 145, 85, 0.7);
 }
 
 /* SHORT SCREENS (same as the game page) */
