@@ -2,10 +2,6 @@ import json
 from pathlib import Path
 from classes.items import *
 from classes.locations import *
-<<<<<<< HEAD
-from misc.text_format import *
-=======
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 from collections import deque
 
 class User:
@@ -48,6 +44,7 @@ class User:
         for itemData in data["items"]:
             item = itemLookup[itemData["name"]]
             item.name = itemData["name"]
+            item.description = itemData.get("description", item.description)
             item.foundText = itemData["foundText"]
             item.usedText = itemData["usedText"]
             item.itemNotUsed = itemData["itemNotUsed"]
@@ -91,43 +88,6 @@ class User:
 
 
     # Pelaajan liikkuminen
-<<<<<<< HEAD
-    def find_path(self, target):
-        queue = deque([(self.location, [self.location])])
-        visited = {self.location}
-
-        while queue:
-            current, path = queue.popleft()
-            if current == target:
-                return path[1:]
-
-            for neighbor in current.connections:
-                if neighbor not in visited:
-                    visited.add(neighbor)
-                    queue.append((neighbor, path + [neighbor]))
-        return None
-
-    def move(self):
-        clear_shell()
-        choice = input("  ╭───────────────═══════════════════───────═════╗\n"
-                       "  │                                         ^    ║\n"
-                       "  │           皿  ⌂ ⌂                       N    ║\n"
-                       "  ║    ╭╌╌ [ Keskusta ] ══╤═ [ Koti ][ Kellari ] ║\n"
-                       "  ║    ┆        ║ ⌂⌂      │      ┆   ♣Ψ         ─╢\n"
-                       "  │ [ Kuja ]  ⌂ ║         ╰─ [ Metsä ] ╌╌╌╮      │\n"
-                       "  │    ┆        ║    [ Vaja ] ╌╯ │ ⌂      ┆      │\n"
-                       "  ║    ┆    [ Kauppa ]         ♣ │    [ Raunio ] ║\n"
-                       "  ╠═   ┆                         │ Ψ      ┆      ║\n"
-                       "  ║    ╰╌ [ Varasto ] † †    [ Pelto ] ╌╌╌╯      ║\n"
-                       "  ║                    †                 ~~~     │\n"
-                       "  ║                        ▲▲                    │\n"
-                       "  ╚═════════─────════════────────────────────────╯\n\n"
-                       "  Liiku kirjoittamalla sijainnin nimi.\n"
-                       "  [enter] = takaisin\n\n"
-                       "  Valitse toiminto: ")
-        if choice == "":
-            return
-=======
     def move(self, location):
         messages = []
         route = [self.location.name]
@@ -140,21 +100,7 @@ class User:
             self.location = step
 
         return messages, route
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 
-        target = next((location for location in allLocations if location.name.lower() == choice.lower()), None)
-        if not target:
-            input(f"{fancyLine}  Sijaintia ei löytynyt.")
-            self.move()
-
-        path = self.find_path(target)
-        for step in path:
-            print(f"  Siirrytään: {step.name}...")
-            time.sleep(random.randrange(1, 3))
-            if step.isLocked:
-                input(fancyLine + divide(step.lockedText))
-                break
-            self.location = step
 
     # Sijainnin tutkiminen
     def search(self):
@@ -171,30 +117,6 @@ class User:
 
 
     # Esineen käyttäminen
-<<<<<<< HEAD
-    def item_use(self, choice):
-        for item in self.inventory:
-            if choice.lower() == item.name.lower():
-                if item in self.location.acceptsItem:
-                    if self.location in item.usedIn:
-                        input(f"{fancyLine}  Olet jo käyttänyt esineen tässä paikassa.")
-                        break
-                    print("  Käytetään esine...")
-                    time.sleep(random.randrange(1, 3))
-                    input(fancyLine + divide(item.usedText))
-                    item.usedIn.append(self.location)
-                    if item.isSingleUse:
-                        self.inventory.remove(item)
-                    break
-                else:
-                    input(fancyLine + divide(item.itemNotUsed))
-                    break
-        else:
-            input(f"{fancyLine}  Esinettä ei löytynyt inventaariostasi.")
-            self.inv_show()
-        
-    # Inventaario ja esineen valinta
-=======
     def item_use(self, item):
         messages = []
 
@@ -215,7 +137,6 @@ class User:
 
 
     # Inventaario
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
     def inv_show(self):
         messages = []
         if self.inventory == []:

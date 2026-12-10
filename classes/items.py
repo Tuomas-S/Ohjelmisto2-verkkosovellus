@@ -1,7 +1,8 @@
 # Kerättävät esineet
 class Item:
-    def __init__(self, name, foundText, usedText, itemNotUsed, isSingleUse, usedIn):
+    def __init__(self, name, description, foundText, usedText, itemNotUsed, isSingleUse, usedIn):
         self.name = name # esineen nimi
+        self.description = description # inventaariossa näytettävä kuvaus
         self.foundText = foundText # tämä tulostuu esineen löytyessä
         self.usedText = usedText # tämä tulostuu kun esinettä käytetään
         self.itemNotUsed = itemNotUsed # tämä tulostuu kun esinettä ei voi käyttää
@@ -12,6 +13,7 @@ class Item:
     def to_dictionary(self):
         return {
             "name": self.name,
+            "description": self.description,
             "foundText": self.foundText,
             "usedText": self.usedText,
             "itemNotUsed": self.itemNotUsed,
@@ -19,30 +21,9 @@ class Item:
             "usedIn": [location.name for location in self.usedIn] if self.usedIn else []
         }
 
-<<<<<<< HEAD
-
-# kartta = Item(
-#     name = "Kartta",
-#     foundText = "Löysit kartan. Tästä voi olla paljon hyötyä.",
-#     usedText = "  ╭───────────────═══════════════════───────═════╗\n"
-#                "  │                                              ║\n"
-#                "  │           皿  ⌂ ⌂             ₅        ^     ║\n"
-#                "  ║    ╭╌╌ [ Keskusta ] ══╤═ [ Koti ]      N     ║\n"
-#                "  ║    ┆      ⁹ ║ ⌂⌂      │      ┆              ─╢\n"
-#                "  │ [ Kuja ]  ⌂ ╚═╗       ╰─ [ Metsä ] ╌╌╌╮      │\n"
-#                "  │    ┆ ¹        ║          ♣Ψ  │ ⌂      ┆ ₄    │\n"
-#                "  ║    ┆      [ Kauppa ]       ♣ │    [ Raunio ] ║\n"
-#                "  ╠═   ┆           ²             │ Ψ      ┆      ║\n"
-#                "  ║    ╰╌ [ ??? ] † †        [ Pelto ] ╌╌╌╯      ║\n"
-#                "  ║                †      ▲▲      ⁷      ~~~     │\n"
-#                "  ║                                              │\n"
-#                "  ╚═════════─────════════────────────────────────╯\n"
-#     )
-
-=======
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 kärryt = Item(
     name = "Kärryt",
+    description = "Kottikärryt, joilla voit kuljettaa painavia tavaroita.",
     foundText = "Löysit kottikärryt. Niillä saat kannettua raskaat tavarat paikasta toiseen.",
     usedText = "Tätä esinettä ei voi käyttää, ainoastaan tutkia.",
     itemNotUsed = "Näihin kottikärryihin mahtuu yllättävän paljon tavaraa. Nyt saat kuljetettua myös raskaita esineitä.",
@@ -52,6 +33,7 @@ kärryt = Item(
 
 työkalut = Item(
     name = "Työkalut",
+    description = "Työkalupakki, jossa on koulun rakentamiseen tarvittavia käsityökaluja.",
     foundText = "Löysit sattumalta myös ikivanhan työkalulaatikkosi. Nappaat mukaasi sahan, vasaran, poran, sekä ruuvimeisselin. Nyt on aika palata takaisin kauppaan.",
     usedText = "Tätä esinettä ei voi käyttää, ainoastaan tutkia.",
     itemNotUsed = "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen.",
@@ -62,6 +44,7 @@ työkalut = Item(
 # Funktionaaliset esineet
 rakennuslupa = Item(
     name = "Rakennuslupa",
+    description = "Virallinen lupa koulun rakentamiseen. Sen avulla voit valita koululle rakennuspaikan.",
     foundText = "Otat mukaan rakennusluvan. Voit nyt lähteä seikkailemaan ympäri kaupunkia. Valitse rakennuspaikka käyttämällä rakennuslupa inventaariostasi.",
     usedText = "Pääset vihdoin aloittamaan rakennusprojektisi. Sinulta puuttuu kuitenkin vielä työkalut sekä rakennusmateriaalit.",
     itemNotUsed = "Et voi rakentaa tähän. Keskustasta ja pellolta pitäisi löytyä rakennusalueita.",
@@ -71,6 +54,7 @@ rakennuslupa = Item(
 
 kirjat = Item(
     name = "Kirjat",
+    description = "Oppikirjoja, joita tarvitaan koulun opetusmateriaaliksi.",
     foundText = "Tila on täynnä erilaisia oppikirjoja. Mitä koulu olisikaan ilman oppimateriaaleja? Päätät ottaa ison kasan kirjoja mukaan.",
     usedText = "Laitat kirjat koulun varastotilaan odottamaan koulun avauspäivää.",
     itemNotUsed = "Kirjakokoelmastasi löytyy mm. historiaa, matikkaa, äidinkieltä ja luonnontieteitä. Ne kannattaa viedä koululle heti kun olet saanut sen rakennettua.",
@@ -80,6 +64,7 @@ kirjat = Item(
 
 sorkkarauta = Item(
     name = "Sorkkarauta",
+    description = "Vankka rautakanki, jolla voi vääntää kiinni olevia lautoja ja ovia.",
     foundText = "Paniikki meinaa iskeä, kunnes havaitset huoneen nurkassa olevan sorkkaraudan. Ehkä saat oven tiirikoitua auki.",
     usedText = "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle.",
     itemNotUsed = "Et ole nyt väkivaltaisella tuulella.",
@@ -89,6 +74,7 @@ sorkkarauta = Item(
 
 avain = Item(
     name = "Avain",
+    description = "Avain, jonka pitäisi sopia vajan lukkoon.",
     foundText = "Ojennat sorkkaraudan lipaston alle ja nykäiset vajan avaimen kätesi ulottuville.",
     usedText = "Vajan lukko aukeaa ja näet sisällä kaikenlaista siistiä.",
     itemNotUsed = "Avain ei käy tähän.",
@@ -98,6 +84,7 @@ avain = Item(
 
 harava = Item(
     name = "Harava",
+    description = "Harava lehtien, heinän ja muun kasvillisuuden siivoamiseen.",
     foundText = "Vajan seinustalla nojaa myös harava. Toivottavasti se nyt kestää raskaampiakin töitä.",
     usedText = "Haravoit pellolta lehtiä, heinää ja muuta roskaa. Jossain kohtaa haravasi kuitenkin hajoaa.",
     itemNotUsed = "Vaikka kuinka tahtoisit pitää kaupunkia siistinä, sinulla ei ole nyt aikaa siihen.",
@@ -107,6 +94,7 @@ harava = Item(
 
 rahaa = Item(
     name = "Rahaa",
+    description = "Säästösi, joilla voit hankkia rakennustarvikkeita kaupasta.",
     foundText = "Löysit possupankkisi, jonka tungit aikoinaan täyteen seteleitä. Juuri sopivasti rahaa rakennusmateriaalien ostamiseen.",
     usedText = "Et ole säästänyt turhaan kaikkien näiden vuosien ajan. Kaikki rahasi kuluu rakennusmateriaaleihin ja nyt toivot ettei lisäkustannuksia tule enempää.",
     itemNotUsed = "Sinulla ei ole mitään ostettavaa.",
@@ -116,6 +104,7 @@ rahaa = Item(
 
 materiaalit = Item(
     name = "Materiaalit",
+    description = "Lautaa, ruuveja, nauloja ja muita pienen koulun rakentamiseen tarvittavia tarvikkeita.",
     foundText = "Hankit myös kasan lautaa, ruuveja, nauloja, peltiä ja kaikkea muuta tarvittavaa.",
     usedText = "Nyt kun vihdoin löysit kaiken tarvitsemasi, sait rakennettua pienen koulun. Budjettisi ei ollut kovin suuri, joten tiloja on rajallisesti. Voit nyt halutessasi palata kotiin nukkumaan tai jatkaa tutkimista. Koulu avataan vasta huomenna.",
     itemNotUsed = "Et voi rakentaa mitään juuri nyt. Varmista, että sinulla on työkalusi mukana ja että olet työmaalla.",
@@ -125,6 +114,7 @@ materiaalit = Item(
 
 romua = Item(
     name = "Romua",
+    description = "Raunioilta kerättyä käyttökelpoista romua koulun laajentamiseen.",
     foundText = "Löysit ison kasan romua, jota voit käyttää rakennusmateriaalina. Näillä saat laajennettua koulun tiloja huomattavasti.",
     usedText = "Laajensit koulua rakentamalla uusia luokkahuoneita sekä varastotilan.",
     itemNotUsed = "Et voi rakentaa mitään juuri nyt. Varmista, että sinulla on työkalusi mukana ja että olet työmaalla.",
@@ -134,6 +124,7 @@ romua = Item(
 
 yöpuku = Item(
     name = "Yöpuku",
+    description = "Sininen yöpuku, jonka vaihdat ennen nukkumaanmenoa.",
     foundText = "Nappaat kaapista sinisen yöpukusi. Näytät ihan Herra Hakkaraiselta se päällä. Vaihda vaatteet ennen nukkumaanmenoa.",
     usedText = "Pitkästä aikaa pääsee taas nukkumaan. Koulu avataankin jo huomenna ja odotat innolla seuraavaa päivää.",
     itemNotUsed = "Älä nyt hyvä ihminen rupea täällä vaihtamaan vaatteita!!",

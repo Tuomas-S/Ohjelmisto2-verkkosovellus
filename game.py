@@ -34,50 +34,12 @@ def check_environment(player):
 
     return messages
 
-<<<<<<< HEAD
-    while player.status == "Pakkaa tavarasi mukaan":
-        input(divide("Olet muuttanut uuteen kaupunkiin ja huomaat, ettei alueella ole mahdollisuutta minkäänlaiseen koulutukseen. Otat tehtäväksesi rakentaa kaupungin asukkaille laadukkaan koulun."))
-        input(f"\n{divide("Ennen lähtöä sinun tulee kerätä tavarasi mukaan. Tarvitset kartan sekä rakennusluvan. Et varmastikaan halua joutua vaikeuksiin virkavallan kanssa. Mitä laadukkaampi koulu, sitä paremmat pisteet. Onnea matkaan!")}")
-        clear_shell()
-        while rakennuslupa not in player.inventory:
-            player.game_menu(player.status)
-        keskusta.isLocked = metsä.isLocked = False
-        player.status = "Valitse rakennuspaikka"
-
-    while player.status == "Valitse rakennuspaikka":
-        while rakennuslupa in player.inventory:
-            player.game_menu(player.status)
-        if keskusta in rakennuslupa.usedIn:
-            keskusta.acceptsItem.extend([materiaalit, romua])
-            keskusta.searchText = "Rakennustyömaasi kohoaa uljaasti kaupungin ytimessä. Tästä tulee vielä hieno koulu."
-            kauppa.searchText = "Kaupan hyllyt ovat täynnä rakennusmateriaaleja. Huomaat kuitenkin, että unohdit rahasi kotiin."
-            player.status = "Hanki työkalut ja materiaalit"
-        if pelto in rakennuslupa.usedIn:
-            pelto.acceptsItem.extend([materiaalit, romua])
-            pelto.searchText = "Rakennustyömaasi pistää inhottavasti silmään. Ei ehkä mikään kaunein näky, mutta ajatus on nyt tärkein."
-            koti.searchText = "Löydät avaimesi lipaston alta, muttet yletä ottamaan sitä. Ehkä kellarista löytyisi jotain kättä pidempää."
-            sorkkarauta.foundText = "Kellarin seinustalla nojaava sorkkarauta voisi olla tarpeeksi pitkä avaimen saamiseen."
-            kellari.hasItem.append(sorkkarauta)
-            input(f"\n{divide("Ennen kuin pääset rakentamaan pellolle, sinun tulee raivata alue. Kotisi lähellä metsän siimeksessä sijaitsee pieni vaja, jossa on työvälineitä. Muistaisit sen olevan lukossa.")}")
-            player.status = "Hanki vajan avain"
-
-    while player.status == "Hanki työkalut ja materiaalit":
-        while player.location != kauppa:
-            player.game_menu(player.status)
-            check_environment(player)
-        kauppa.isLocked = True
-        koti.searchText = "Etsit ja etsit rahojasi kaikkialta ilman minkäänlaista tulosta. Muistat, että veit eilen tavaroitasi kellariin. Ehkä rahat löytyisivät sieltä."
-        kellari.hasItem.extend([rahaa, työkalut])
-        input(fancyLine + divide("Saapuessasi kauppaan muistat, ettet pakannut rahojasi mukaan. Onneksi kotiin ei ole pitkä matka."))
-        player.status = "Käy hakemassa rahaa"
-=======
 
 def packing_done(player):
     keskusta.isLocked = metsä.isLocked = False
     return [], "Valitse rakennuspaikka"
     # Siirtyy choose_site osioon
 
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 
 def choose_site_done(player):
     if keskusta in rakennuslupa.usedIn:
@@ -96,21 +58,7 @@ def choose_site_done(player):
         return ["Ennen kuin pääset rakentamaan pellolle, sinun tulee raivata alue. Kotisi lähellä metsän siimeksessä sijaitsee pieni vaja, jossa on työvälineitä. Muistaisit sen olevan lukossa."], "Hanki vajan avain"
         # Siirtyy shed_key osioon
 
-<<<<<<< HEAD
-    while player.status == "Palaa maan päälle":
-        while player.location == kellari:
-            player.game_menu(player.status)
-            check_environment(player)
-            if kellari in sorkkarauta.usedIn:
-                koti.isLocked = False
-                sorkkarauta.usedText = "Sorkkarauta uppoaa hyvin kujaa peittävien lautojen alle. Saat kangettua naulat irti ja avaat reitin kujalle."
-        työkalut.itemNotUsed = "Työkalulaatikossasi on saha, vasara, pora sekä ruuvimeisseli. Tarvitset näitä koulun rakentamiseen."
-        kellari.isLocked = True
-        kauppa.hasItem.extend([kärryt, materiaalit])
-        player.status = "Osta rakennustarvikkeet"
-=======
     return [], player.status
->>>>>>> ec2c7a30e2c0c6bf8ba176b0761879e5b10350ef
 
 
 def tools_and_materials_done(player):
