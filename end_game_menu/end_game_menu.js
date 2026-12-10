@@ -18,5 +18,7 @@ async function result() {
   const pisteet = data.messages?.[1] ?? "";
 
   tulos.innerHTML = `<p><strong>Pisteet:</strong> ${pisteet}</p>`
-
+  
 }
+
+  result();

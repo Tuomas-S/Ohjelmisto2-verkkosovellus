@@ -99,5 +99,5 @@ document.getElementById('start-game').addEventListener('click', function () {
   localStorage.setItem('name', name);
   localStorage.setItem('age', age);
 
-  window.location.href = '/Game_menu/Game_menu.html';
+  window.location.href = '/game';
 });

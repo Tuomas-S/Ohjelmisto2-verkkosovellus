@@ -16,7 +16,7 @@ body {
   align-items: center;
 
   /* same space around the box as the game page */
-  padding: 110px 25px 45px;
+  padding: 45px 25px 45px;
 
   /* schoolyard photo with the same dark overlay as the game page */
   background-color: #1f4a3a;
@@ -189,7 +189,7 @@ li {
 
   text-align: left;
   line-height: 1.8;
-  font-size: 15px;
+  font-size: 18px;
   color: rgba(255, 255, 255, 0.9);
 }
 

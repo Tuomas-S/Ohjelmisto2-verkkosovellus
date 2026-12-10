@@ -1,5 +1,5 @@
 from pathlib import Path
-from flask import Flask, jsonify, render_template,send_from_directory,request
+from flask import Flask, jsonify, redirect, render_template, send_from_directory, request
 from game import *
 import json
 
@@ -40,7 +40,7 @@ def response(messages, route):
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template("game_menu.html")
+    return redirect("/login_menu/login.html")
 
 
 @app.route("/game")
