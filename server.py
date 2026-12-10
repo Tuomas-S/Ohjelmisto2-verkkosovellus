@@ -16,6 +16,7 @@ player.load_game(save if save.exists() else default)
 map_dir= Path(__file__).parent / "Map"
 map_html= map_dir / "map.html"
 login_dir = Path(__file__).parent / "login_menu"
+end_dir = Path(__file__).parent / "end_game_menu"
 
 
 def new_game():
@@ -41,49 +42,44 @@ def response(messages, route):
 def index():
     return render_template("game_menu.html")
 
-@app.route("/Map",methods=["Get"])
-def map_page():
-    return send_from_directory(map_dir,"map.html")
 
-@app.route("/Map/<path:filename>",methods=["Get"])
-def map_allfiles(filename):
-    return send_from_directory(map_dir,filename)
+@app.route("/game")
+def game_menu():
+    return render_template("game_menu.html")
+
+
+@app.route("/Map", methods=["GET"])
+def map_page():
+    return send_from_directory(map_dir, "map.html")
+
+
+@app.route("/Map/<path:filename>", methods=["GET"])
+def map_files(filename):
+    return send_from_directory(map_dir, filename)
+
+
+@app.route("/Pictures/<path:filename>", methods=["GET"])
+def picture_files(filename):
+    return send_from_directory(Path(__file__).parent / "Pictures", filename)
+
+
+@app.route("/Login_menu/<path:filename>", methods=["GET"])
+def login_menu_files(filename):
+    return send_from_directory(Path(__file__).parent / "Login_menu", filename)
+
 
 @app.route("/login_menu/<path:filename>", methods=["GET"])
 def login_allfiles(filename):
     return send_from_directory(login_dir, filename)
 
-
-@app.route("/game")
-def game_menu():
-    return render_template("Game_menu.html")
-
-
-@app.route("/Map")
-def map_page():
-    return send_from_directory(Path(__file__).parent / "Map", "map.html")
-
-
-@app.route("/Map/<path:filename>")
-def map_files(filename):
-    return send_from_directory(Path(__file__).parent / "Map", filename)
-
-
-@app.route("/Pictures/<path:filename>")
-def picture_files(filename):
-    return send_from_directory(Path(__file__).parent / "Pictures", filename)
-
-
-@app.route("/Login_menu/<path:filename>")
-def login_menu_files(filename):
-    return send_from_directory(Path(__file__).parent / "Login_menu", filename)
-
-@app.route("/end_game")
+@app.route("/end_game", methods=["GET"])
 def end_game_menu():
-    return send_from_directory(
-        Path(__file__).parent / "end_game_button",
-        "end_game_menu.html",
-    )
+    return send_from_directory(end_dir, "end_game_menu.html")
+
+
+@app.route("/end_game_menu/<path:filename>", methods=["GET"])
+def end_game_menu_files(filename):
+    return send_from_directory(end_dir, filename)
 
 @app.route("/new", methods=["GET", "POST"])
 def new():
@@ -94,7 +90,7 @@ def new():
 
 @app.route("/status", methods=["GET", "POST"])
 def status():                  
-    return response([])
+    return response([], [])
 
 
 @app.route("/move/<locationName>", methods=["GET", "POST"])
@@ -112,7 +108,7 @@ def search():
 def use(itemName):
     item = next((item for item in player.inventory if item.name.lower() == itemName.lower()), None)
     if item is None:
-        return response(["Esinettä ei löytynyt inventaariostasi."])
+        return response(["Esinettä ei löytynyt inventaariostasi."], [])
     return response(player.item_use(item), [])
 
 
