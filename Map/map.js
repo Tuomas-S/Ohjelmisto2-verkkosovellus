@@ -10,6 +10,7 @@ const routes = {
     "koti-keskusta6",
     "koti-keskusta7",
   ],
+
   "keskusta->koti": [
     "koti-keskusta7",
     "koti-keskusta6",
@@ -246,6 +247,7 @@ const locationcoordinate = {
   pelto: { left: "60%", top: "70%" },
   kuja: { left: "20%", top: "9%" },
 };
+
 // Select map characters (standing and walking states)
 const charidle = document.querySelector("#char-idle");
 const charrun = document.querySelector("#char-run");
@@ -337,7 +339,7 @@ async function main1() {
 }
 main1();
 
-//
+//Get the direct route point from the ruouts object.
 function getRoutePoints(start, end) {
   const from = String((start || "").trim().toLowerCase());
   const to = String(end || "")
@@ -350,6 +352,8 @@ function getRoutePoints(start, end) {
     return routes[directkey];
   }
 }
+
+//combine points for an indirect route.
 function getPointsFromSteps(steps) {
   let combined = [];
   for (let i = 0; i < steps.length - 1; i++) {
@@ -358,7 +362,9 @@ function getPointsFromSteps(steps) {
   }
   return combined;
 }
-function changePointsStyle(array, delay = 400, lag = 120) {
+
+//Animate the path points and move the character step by step.
+function changePointsStyle(array, delay = 200, lag = 120) {
   console.log("debug array:", { currentlocation, array });
   if (!Array.isArray(array)) return;
   changcharacter(true);
@@ -382,6 +388,8 @@ function changePointsStyle(array, delay = 400, lag = 120) {
     array.length * delay + lag + 100,
   );
 }
+
+//Update the current location to selected destination.
 async function updateCurrentLocation(newLocation) {
   const normalnew = String(newLocation || "")
     .trim()
@@ -405,6 +413,7 @@ async function updateCurrentLocation(newLocation) {
   }
 }
 
+//Get destination and chang destination related styles.
 let destination = null;
 async function getDestination(event) {
   const prevlocation = currentlocation;
@@ -420,7 +429,7 @@ async function getDestination(event) {
   const routstep = Array.isArray(data1.route) ? data1.route : [];
   const allpoint = getPointsFromSteps(routstep);
   if (Array.isArray(allpoint) && allpoint.length > 0) {
-    changePointsStyle(allpoint, 400);
+    changePointsStyle(allpoint, 200);
   } else {
     SetCharacterCoordinate(currentlocation);
     showCurrentLocationVisual(currentlocation);
@@ -428,11 +437,14 @@ async function getDestination(event) {
   return destination;
 }
 
+// Add event listeners to location buttons to get the destination.
 const allbuttons = document.querySelectorAll(".loclable");
 console.log(allbuttons.length);
 for (const buutton of allbuttons) {
   buutton.addEventListener("click", getDestination);
 }
+
+//Add event listeners to exite buttons to close map.
 const exite = document.querySelector(".Exite");
 exite.addEventListener("click", exiteButton);
 function exiteButton(event) {

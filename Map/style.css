@@ -1,3 +1,6 @@
+body {
+  background-image: url("/Map/background.jpeg");
+}
 .containermap {
   position: relative;
   max-width: 1100px;
@@ -565,3 +568,4 @@
   background-color: #e81111;
   color: #ffffff;
 }
+
