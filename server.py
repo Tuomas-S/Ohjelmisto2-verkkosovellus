@@ -31,6 +31,7 @@ def response(messages, route):
         "location": player.location.name,
         "route": route,
         "inventory": [item.name for item in player.inventory],
+        "itemDescriptions": {item.name: item.description for item in allItems},
         "status": player.status,
     }
     return jsonify(data)
@@ -52,6 +53,37 @@ def map_allfiles(filename):
 def login_allfiles(filename):
     return send_from_directory(login_dir, filename)
 
+
+@app.route("/game")
+def game_menu():
+    return render_template("Game_menu.html")
+
+
+@app.route("/Map")
+def map_page():
+    return send_from_directory(Path(__file__).parent / "Map", "map.html")
+
+
+@app.route("/Map/<path:filename>")
+def map_files(filename):
+    return send_from_directory(Path(__file__).parent / "Map", filename)
+
+
+@app.route("/Pictures/<path:filename>")
+def picture_files(filename):
+    return send_from_directory(Path(__file__).parent / "Pictures", filename)
+
+
+@app.route("/Login_menu/<path:filename>")
+def login_menu_files(filename):
+    return send_from_directory(Path(__file__).parent / "Login_menu", filename)
+
+@app.route("/end_game")
+def end_game_menu():
+    return send_from_directory(
+        Path(__file__).parent / "end_game_button",
+        "end_game_menu.html",
+    )
 
 @app.route("/new", methods=["GET", "POST"])
 def new():

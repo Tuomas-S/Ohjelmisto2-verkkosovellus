@@ -44,6 +44,7 @@ class User:
         for itemData in data["items"]:
             item = itemLookup[itemData["name"]]
             item.name = itemData["name"]
+            item.description = itemData.get("description", item.description)
             item.foundText = itemData["foundText"]
             item.usedText = itemData["usedText"]
             item.itemNotUsed = itemData["itemNotUsed"]
@@ -125,7 +126,6 @@ class User:
                 return messages
             
             item.usedIn.append(self.location)
-            messages.append(f"Käytetään: {item.name}...")
             messages.append(item.usedText)
             if item.isSingleUse:
                 self.inventory.remove(item)

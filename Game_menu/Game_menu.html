@@ -1,0 +1,163 @@
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Menu</title>
+    <link rel="stylesheet" href="Game_menu.css" />
+    <script src="Game_menu.js" defer></script>
+  </head>
+
+  <body>
+    <main id="game">
+      <!-- Top corner navigation bar -->
+      <header class="top">
+        <!-- Top left: menu dropdown -->
+        <div class="menu">
+          <button class="left-corner-button" id="menu-button">Valikko</button>
+          <div class="dropdown hidden" id="menu-list">
+            <button class="continue-button" id="continue-button">Jatka</button>
+            <button class="instructions-button" id="instructions-button">Ohjeet</button>
+            <button class="exit-button" id="exit-button">Poistu pelistä</button>
+          </div>
+        </div>
+
+        <!-- Top right: inventory dropdown -->
+        <div class="inventory">
+          <button class="right-corner-button" id="inventory-button">
+            Inventaario
+            <span class="inventory-count" id="inventory-count">0</span>
+          </button>
+
+          <div class="dropdown inventory-list hidden" id="inventory-box">
+            <div class="dropdown-title">Inventaario</div>
+            <div id="inventory-list">
+              <p class="menu-item">Inventaario on tyhjä</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center main box -->
+      <section class="center panel">
+        <!-- Top mission bar -->
+        <div class="mission">
+          <div class="mission-title">Tehtävä:</div>
+          <span id="mission-text"> Pakkaa tavarasi mukaan </span>
+        </div>
+
+        <!-- Middle area: narrative or search progress -->
+        <div class="middle">
+          <div class="narrative">
+            <span id="narrative-text">
+              Olet kotona. Tutki aluetta löytääksesi tarvittavat varusteet ennen
+              lähtöä.
+            </span>
+          </div>
+
+          <!-- Item details replace the narrative while open -->
+          <section class="item-panel hidden" id="item-modal">
+            <article class="panel item-card">
+              <figure class="item-media">
+                <img id="item-image" alt="" hidden />
+              </figure>
+
+              <div class="item-details">
+                <h3 id="item-name">Esineen nimi</h3>
+                <p id="item-description">Esineen kuvaus tulee tähän...</p>
+              </div>
+
+              <div class="item-actions">
+                <button class="card-button primary" id="use-item-button">
+                  Käytä esinettä
+                </button>
+                <button class="card-button secondary" id="close-modal-button">
+                  Sulje
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <!-- Exit confirmation -->
+          <div class="exit-confirmation hidden" id="exit-confirmation">
+            <p>Haluatko varmasti poistua pelistä?</p>
+
+            <div class="exit-confirmation-buttons">
+              <button id="confirm-exit-button">Kyllä</button>
+              <button id="cancel-exit-button">Peruuta</button>
+            </div>
+          </div>
+
+          <!-- Search bar 0-100% -->
+          <div class="progress hidden" id="progress">
+            <span class="progress-number">0%</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+              <span class="progress-name">Tutkitaan</span>
+            </div>
+            <span class="progress-number" id="progress-value">100%</span>
+          </div>
+        </div>
+
+        <!-- Bottom buttons -->
+        <div class="bottom">
+          <button class="search-button" id="search-button">
+            Tutki aluetta
+          </button>
+
+          <!-- This button appears only when the game is completed -->
+          <div class="endgame">
+            <button class="end-game-button hidden" id="end-game-button">
+              Pelin lopetus
+            </button>
+          </div>
+
+          <div class="map">
+            <button class="map-button" id="map-button">Avaa kartta</button>
+
+            <div class="current-location-label">
+              Nykyinen sijainti:
+              <span id="current-location">Koti</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <section class="instructions-overlay hidden" id="instructions-overlay">
+          <button class="close-instructions" id="close-instructions">
+            &times;
+          </button>
+
+          <h2>Ohjeet</h2>
+          <div class="instructions-content">
+            <p>Tervetuloa peliin!</p>
+            <p>
+              Pelin tavoitteena on rakentaa koulu. Voit tutkia eri alueita,
+              vaihtaa sijaintia, avata inventaarion ja käyttää sieltä
+              esineitä. Kaikkia esineitä ei voi aina käyttää eikä kaikkiin
+              sijainteihin pääse. Peli kuitenkin kertoo jos näin on.
+            </p>
+            <p>
+              Voit valita eri toimintoja kirjoittamalla niitä vastaavat
+              numerot. Valikossa saattaa myös olla kerrottu mitä pelaajan
+              tulee tehdä edetäkseen. Voit kirjoittaa inventaariossa esineen
+              nimen käyttääksesi sen. Paikkaa vaihtaessa sinun tulee
+              kirjoittaa sijainnin nimi, johon haluat siirtyä.
+            </p>
+            <p>
+              Pääset teksteissä eteenpäin painamalla enteriä näppäimistössäsi.
+              Osassa valikoista lukee "[enter] = takaisin", jolloin pääset
+              edelliseen valikkoon painamalla kyseistä näppäintä.
+            </p>
+            <p>
+              Peli tallentaa automaattisesti. Voit siis sulkea pelin missä
+              kohtaa tahansa. Jos pelisi on tallennettu, voit jatkaa siitä
+              mihin jäit valitsemalla "Jatka".
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
