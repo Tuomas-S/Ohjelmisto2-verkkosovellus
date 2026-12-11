@@ -166,19 +166,19 @@ def sleep_done(player):
     messages = []
 
     if kirjat.usedIn != [] and romua.usedIn == []:
-        messages.append("2")
+        messages.append(2)
         messages.append(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista, mutta kaupungin asukkaat kuitenkin valittavat tilojen ja luokkahuoneiden pienestä määrästä.")
         messages.append("Resurssisi eivät riittäneet tarpeeksi suuren koulun rakentamiseen sillä rauniolla olleet materiaalit jäivät käyttämättä.")
     elif kirjat.usedIn != [] and romua.usedIn != []:
-        messages.append("3")
+        messages.append(3)
         messages.append(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista ja kaupungin asukkaat arvostavat tilojen monipuolisuutta.")
         messages.append("Kaiken kaikkiaan erinomainen suoritus. Kaupunki maksaa sinulle palkkion hyvästä työstä ja saat tilattua työmiehet tarkistamaan kellarisi hajuongelmat")
     elif kirjat.usedIn == [] and romua.usedIn == []:
-        messages.append("1")
+        messages.append(1)
         messages.append(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita eivätkä tilat riitä kaikille oppilaille. Voit kuitenkin olla ylpeä aikaansaannistasi.")
         messages.append("Rauniolta löytyvät materiaalit jäivät nyt käyttämättä, etkä hankkinut minkäänlaisia oppikirjoja. Onneksi oppimateriaalit voi aina hankkia myöhemmin ja budjetin salliessa tilojakin on mahdollista remontoida.")
     elif kirjat.usedIn == [] and romua.usedIn != []:
-        messages.append("2")
+        messages.append(2)
         messages.append(f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita, mutta tiloja on onneksi vaikka muille jakaa.")
         messages.append("Onneksi oppikirjoja voi aina hankkia jälkikäteen. Ei sitä voi aina kaikkea muistaa eikä se maailmakaan tähän kaadu.")
 
