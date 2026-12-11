@@ -81,12 +81,6 @@ def end_game_menu():
 def end_game_menu_files(filename):
     return send_from_directory(end_dir, filename)
 
-@app.route("/new", methods=["GET", "POST"])
-def new():
-    player.load_game(default)
-    player.save_game()
-    return response(["Uusi peli luotu."], [])
-
 
 @app.route("/status", methods=["GET", "POST"])
 def status():                  

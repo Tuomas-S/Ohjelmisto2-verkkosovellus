@@ -136,18 +136,6 @@ class User:
         return messages
 
 
-    # Inventaario
-    def inv_show(self):
-        messages = []
-        if self.inventory == []:
-            messages.append("Inventaariosi on tyhjä")
-        else:
-            for item in self.inventory:
-                messages.append(item.name)
-
-        return messages
-
-
 player = User(
     name = "Player",
     age = 20,
