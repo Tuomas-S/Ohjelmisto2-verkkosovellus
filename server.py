@@ -19,12 +19,6 @@ login_dir = Path(__file__).parent / "login_menu"
 end_dir = Path(__file__).parent / "end_game_menu"
 
 
-def new_game():
-    save.unlink(missing_ok=True)
-    player.load_game(default)
-    player.save_game()
-    return intro
-
 def response(messages, route):
     messages.extend(after_action(player))
     data = {
@@ -104,6 +98,28 @@ def use(itemName):
     if item is None:
         return response(["Esinettä ei löytynyt inventaariostasi."], [])
     return response(player.item_use(item), [])
+
+
+@app.route("/ending_text", methods=["GET", "POST"])
+def ending_text():
+    if kirjat.usedIn != [] and romua.usedIn == []:
+        stars = 2
+        messages = f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista, mutta kaupungin asukkaat kuitenkin valittavat tilojen ja luokkahuoneiden pienestä määrästä. Resurssisi eivät riittäneet tarpeeksi suuren koulun rakentamiseen sillä rauniolla olleet materiaalit jäivät käyttämättä."
+    elif kirjat.usedIn != [] and romua.usedIn != []:
+        stars = 3
+        messages = f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laatu on erinomaista ja kaupungin asukkaat arvostavat tilojen monipuolisuutta. Kaiken kaikkiaan erinomainen suoritus. Kaupunki maksaa sinulle palkkion hyvästä työstä ja saat tilattua työmiehet tarkistamaan kellarisi hajuongelmat."
+    elif kirjat.usedIn == [] and romua.usedIn == []:
+        stars = 1
+        messages = f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita eivätkä tilat riitä kaikille oppilaille. Voit kuitenkin olla ylpeä aikaansaannistasi. Rauniolta löytyvät materiaalit jäivät nyt käyttämättä, etkä hankkinut minkäänlaisia oppikirjoja. Onneksi oppimateriaalit voi aina hankkia myöhemmin ja budjetin salliessa tilojakin on mahdollista remontoida."
+    elif kirjat.usedIn == [] and romua.usedIn != []:
+        stars = 2
+        messages = f"Onneksi olkoon {player.name}, sait koulun rakennettua! Koulutuksen laadussa on hieman puutteita, mutta tiloja on onneksi vaikka muille jakaa. Onneksi oppikirjoja voi aina hankkia jälkikäteen. Ei sitä voi aina kaikkea muistaa eikä se maailmakaan tähän kaadu."
+
+    data = {
+        "stars": stars,
+        "messages": messages
+    }
+    return data
 
 
 @app.errorhandler(Exception)
