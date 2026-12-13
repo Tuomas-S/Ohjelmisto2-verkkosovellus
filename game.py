@@ -94,7 +94,7 @@ def get_money_done(player):
     kellari.hasItem.append(sorkkarauta)
     kellari.acceptsItem.append(sorkkarauta)
     return [], "Palaa maan päälle"
-    # Siirtyy escape_cellar osioon
+    # Siirtyy escape_cellar osioon ★★☆
 
 
 def check_clear_field(player):

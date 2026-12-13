@@ -22,7 +22,7 @@ body {
   background-color: #1f4a3a;
   background-image:
     linear-gradient(rgba(5, 15, 12, 0.55), rgba(5, 15, 12, 0.65)),
-    url("../Pictures/SCHOOLYARD.jpg");
+    url("/Pictures/LOGIN.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
