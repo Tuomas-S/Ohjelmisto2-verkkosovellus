@@ -103,6 +103,7 @@ document.getElementById('start-game').addEventListener('click', function () {
   localStorage.setItem('name', name);
   localStorage.setItem('age', age);
 
+<<<<<<< HEAD
   // Tell the game page whether this is a new game or a continued one
   localStorage.setItem('newGame', mode === 'new' ? 'true' : 'false');
 
@@ -120,4 +121,7 @@ document.getElementById('start-game').addEventListener('click', function () {
 // "Aloita peli" under the intro → open the game
 document.getElementById('intro-start').addEventListener('click', function () {
   window.location.href = GAME_PAGE;
+=======
+  window.location.href = '/game';
+>>>>>>> origin/main
 });

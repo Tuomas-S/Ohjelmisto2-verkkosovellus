@@ -12,6 +12,19 @@ body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
     color: #ffffff;
+    background: rgb(5, 15, 12);
+    isolation: isolate;
+}
+
+#school-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.7);
 }
 
 /* END GAME BACKGROUND */
@@ -26,18 +39,11 @@ body {
 
     padding: 30px;
 
-    /* Background picture with a dark overlay */
     background:
         linear-gradient(
-            rgba(5, 15, 12, 0.65),
-            rgba(5, 15, 12, 0.8)
-        ),
-        url("");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+            rgba(5, 15, 12, 0.08),
+            rgba(5, 15, 12, 0.18)
+        );
 }
 
 /* CREDITS PANEL */
@@ -48,8 +54,8 @@ body {
 
     text-align: center;
 
-    background: rgba(12, 27, 21, 0.82);
-    border: 1px solid rgb(197, 197, 16);
+    background: rgba(12, 27, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 18px;
 
     backdrop-filter: blur(16px);
@@ -102,28 +108,17 @@ body {
 
 #game-review-content {
     color: rgba(255, 255, 255, 0.85);
-    font-size: 15px;
+    font-size: 36px;
     line-height: 1.8;
 
     /* Preserve line breaks in text received from Flask. */
     white-space: pre-line;
 }
 
-/* SPECIAL THANKS */
-
-.special-thanks h2 {
-    margin: 25px 0 15px;
-
-    color: #b9d99b;
-    font-size: 20px;
+.filled-stars {
+    color: #ffd700;
 }
 
-.special-thanks p {
-    margin-bottom: 10px;
-
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.6;
-}
 
 /* LOGIN BUTTON */
 

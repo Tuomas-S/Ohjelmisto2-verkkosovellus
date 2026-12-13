@@ -1,4 +1,3 @@
-
 // MENU
 // Connect JavaScript to the menu elements in the HTML.
 

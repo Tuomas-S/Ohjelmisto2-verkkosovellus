@@ -1,4 +1,3 @@
-
 /* BACKGROUNDS: LOCATION SCENES */
 
 /* Koti */
@@ -599,94 +598,6 @@
 .primary {
   background: rgba(100, 145, 85, 0.7);
 }
-
-/* EXPERIMENT FOR PHONE SCREEN
-   Your original mobile media query remains commented out. */
-
-/*
-@media (max-width: 600px) {
-  #game {
-    padding: 100px 15px 25px;
-  }
-
-  .top {
-    left: 15px;
-    right: 15px;
-    top: 18px;
-  }
-
-  .left-corner-button,
-  .right-corner-button {
-    padding: 11px 13px;
-    font-size: 13px;
-  }
-
-  .center {
-    width: 100%;
-    padding: 20px;
-    gap: 20px;
-  }
-
-  .mission {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .narrative {
-    font-size: 15px;
-  }
-
-  .bottom {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search-button,
-  .map-button,
-  .end-game-button {
-    width: 100%;
-  }
-
-  .map {
-    align-items: stretch;
-  }
-
-  .current-location-label {
-    text-align: center;
-  }
-
-  .progress {
-    gap: 6px;
-  }
-
-  .item-card {
-    padding: 12px;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(80px, 1fr) auto auto;
-    gap: 10px;
-  }
-
-  .item-details {
-    padding: 0 4px;
-  }
-
-  .item-details h3 {
-    margin-bottom: 10px;
-    font-size: 20px;
-  }
-
-  .item-actions {
-    grid-column: 1;
-    justify-content: stretch;
-  }
-
-  .item-actions .card-button {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 10px;
-  }
-}
-*/
 
 /* GLOBAL RESET AND BASE ELEMENT STYLES */
 
