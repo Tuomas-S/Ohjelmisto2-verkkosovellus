@@ -5,6 +5,10 @@ const instructions = document.getElementById('instructions');
 const messageBox = document.getElementById('message');
 const messageText = document.getElementById('message-text');
 const messageOk = document.getElementById('message-ok');
+const intro = document.getElementById('intro');
+
+// Where the game is (Flask route, set by Haroon)
+const GAME_PAGE = '/game';
 
 // Which button opened the name + age pop-up: 'new' or 'continue'
 let mode = 'new';
@@ -99,5 +103,21 @@ document.getElementById('start-game').addEventListener('click', function () {
   localStorage.setItem('name', name);
   localStorage.setItem('age', age);
 
-  window.location.href = '/game';
+  // Tell the game page whether this is a new game or a continued one
+  localStorage.setItem('newGame', mode === 'new' ? 'true' : 'false');
+
+  // Uusi peli → show the intro story first
+  if (mode === 'new') {
+    form.classList.add('hidden');
+    intro.classList.remove('hidden');
+    return;
+  }
+
+  // Jatka peliä → straight to the game
+  window.location.href = GAME_PAGE;
+});
+
+// "Aloita peli" under the intro → open the game
+document.getElementById('intro-start').addEventListener('click', function () {
+  window.location.href = GAME_PAGE;
 });
