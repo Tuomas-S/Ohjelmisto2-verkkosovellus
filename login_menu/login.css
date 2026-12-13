@@ -162,7 +162,8 @@ li {
 
 /* OHJEET: covers the main box (like the game page instructions overlay) */
 
-#instructions {
+#instructions,
+#intro {
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -175,7 +176,8 @@ li {
   border-radius: 18px;
 }
 
-#instructions h2 {
+#instructions h2,
+#intro h2 {
   margin-bottom: 30px;
   font-size: 25px;
   color: #b9d99b;
@@ -183,7 +185,8 @@ li {
   letter-spacing: 0.5px;
 }
 
-#instructions p {
+#instructions p,
+#intro p {
   max-width: 750px;
   margin: 0 auto 15px;
 
@@ -191,6 +194,14 @@ li {
   line-height: 1.8;
   font-size: 15px;
   color: rgba(255, 255, 255, 0.9);
+}
+
+/* "Aloita peli" button under the intro */
+#intro-start {
+  margin-top: 15px;
+  min-width: 160px;
+  font-size: 16px;
+  background: rgba(100, 145, 85, 0.7);
 }
 
 /* POP-UP: NAME + AGE */
