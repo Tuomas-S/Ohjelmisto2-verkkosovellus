@@ -7,8 +7,8 @@ const messageText = document.getElementById('message-text');
 const messageOk = document.getElementById('message-ok');
 const intro = document.getElementById('intro');
 
-// Where the game is
-const GAME_PAGE = '/game_menu/game_menu.html';
+// Where the game is (Flask route, set by Haroon)
+const GAME_PAGE = '/game';
 
 // Which button opened the name + age pop-up: 'new' or 'continue'
 let mode = 'new';
@@ -103,7 +103,6 @@ document.getElementById('start-game').addEventListener('click', function () {
   localStorage.setItem('name', name);
   localStorage.setItem('age', age);
 
-<<<<<<< HEAD
   // Tell the game page whether this is a new game or a continued one
   localStorage.setItem('newGame', mode === 'new' ? 'true' : 'false');
 
@@ -121,7 +120,4 @@ document.getElementById('start-game').addEventListener('click', function () {
 // "Aloita peli" under the intro → open the game
 document.getElementById('intro-start').addEventListener('click', function () {
   window.location.href = GAME_PAGE;
-=======
-  window.location.href = '/game';
->>>>>>> origin/main
 });
